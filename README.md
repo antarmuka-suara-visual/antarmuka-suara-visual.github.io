@@ -3,7 +3,7 @@
 Source code for the voice interface, touchscreen UI, and camera perception modules of the Tela indoor guide robot.
 
 > **Integrated Voice and Touchscreen Interface for an Indoor Guide Robot**
-> Muhammad Rio Fernanda, Mohamad Yani, Moch. Iskandar Riansyah, Naoyuki Kubota, Fajar Hidayatullah, Bharata Kukuh Hariyanto
+> Mohammad Rio Fernanda, Mohamad Yani, Moch. Iskandar Riansyah, Naoyuki Kubota, Fajar Hidayatullah, Bharata Kukuh Hariyanto
 
 ![Title](static/images/thumbnail.jpg)
 
