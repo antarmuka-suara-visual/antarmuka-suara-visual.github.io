@@ -1,0 +1,7 @@
+/* Foto dosen bulat (lihat ui/dosen_foto.js). Hanya berlaku bila foto ada. */
+.campus-app .icon-disc.has-photo { background-color:#fff; background-size:112%; background-position:center 12%; background-repeat:no-repeat; border-radius:50%; box-shadow:0 0 0 3px #fff, 0 0 0 5px rgba(20,35,60,.18); flex-shrink:0; }
+.campus-app .icon-disc.has-photo > svg { display:none; }
+.campus-app .lecturer-list .destination-button { height:140px; padding:16px; }
+.campus-app .lecturer-list .icon-disc.has-photo { width:96px; height:96px; }
+.campus-app .person-row .icon-disc.has-photo { width:150px; height:150px; }
+@media (width<=800px) { .campus-app .lecturer-list .destination-button { height:124px; padding:12px; } .campus-app .lecturer-list .icon-disc.has-photo { width:80px; height:80px; } .campus-app .person-row .icon-disc.has-photo { width:104px; height:104px; } }

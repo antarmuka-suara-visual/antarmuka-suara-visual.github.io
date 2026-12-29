@@ -1,0 +1,72 @@
+{
+  "_catatan": "Titik untuk peta FIXV2_JOSS_v3_aman. Isi dengan `robot titik-impor` atau `robot titik-set`. Kosong (null) = belum siap; robot tidak bergerak ke sana.",
+  "frame": "map",
+  "peta": "FIXV2_JOSS_v3_aman",
+  "waypoints": {
+    "wp_lobi": {
+      "x": 34.33,
+      "y": -5.8146,
+      "yaw": 0.0384,
+      "ruang": "Lobi (titik pulang robot)"
+    },
+    "wp_komputer": {
+      "x": 18.8203,
+      "y": -5.3491,
+      "yaw": 1.5778,
+      "ruang": "Ruang Teknik Komputer"
+    },
+    "wp_elektro": {
+      "x": 1.1619,
+      "y": -5.5093,
+      "yaw": 1.5917,
+      "ruang": "Ruang Teknik Elektro"
+    }
+  },
+  "dosen": {
+    "Pak Rian": {
+      "x": 0.1317,
+      "y": -1.4361,
+      "yaw": -1.6842
+    },
+    "Pak Isa": {
+      "x": 1.7132,
+      "y": -4.0948,
+      "yaw": 1.3265
+    },
+    "Pak Roni": {
+      "x": 1.5653,
+      "y": -0.6661,
+      "yaw": 0.6213
+    },
+    "Bu Fanda": {
+      "x": 17.1679,
+      "y": -2.0191,
+      "yaw": 3.1416
+    },
+    "Pak Yani": {
+      "x": 19.3346,
+      "y": 0.2244,
+      "yaw": -0.1414
+    },
+    "Bu Orin": {
+      "x": 18.1132,
+      "y": 0.329,
+      "yaw": 1.6406
+    },
+    "Pak Ubai": {
+      "x": 19.9142,
+      "y": -3.2148,
+      "yaw": 1.5149
+    },
+    "Pak Pang": {
+      "x": 19.1176,
+      "y": -1.984,
+      "yaw": 0.0
+    },
+    "Pak Sus": {
+      "x": 17.4177,
+      "y": 0.0211,
+      "yaw": 3.1329
+    }
+  }
+}

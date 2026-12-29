@@ -1,0 +1,16 @@
+[Unit]
+Description=Kamera pemandu (laptop): persepsi dari video robot, hasil dikirim ke backend robot
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/kamera_pemandu
+ExecStart=%h/kamera_pemandu/.venv/bin/python service.py
+Restart=on-failure
+RestartSec=5
+Nice=10
+MemoryMax=3G
+KillSignal=SIGTERM
+TimeoutStopSec=10
+
+[Install]
+WantedBy=default.target

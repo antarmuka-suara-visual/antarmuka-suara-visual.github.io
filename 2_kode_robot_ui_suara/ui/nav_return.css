@@ -1,0 +1,38 @@
+/* Layar penuh setelah tiba ("Sudah selesai?") dan saat robot kembali ke lobi (sentuhan dikunci). Menutup area konten
+   di antara header dan footer; gaya mengikuti kartu putih/tombol biru UI. Ukuran relatif tinggi layar (svh). */
+.nr-ov{position:fixed;left:0;right:0;z-index:9000;display:none;align-items:center;justify-content:center;box-sizing:border-box;
+  padding:2svh 3vw;touch-action:none;user-select:none;-webkit-user-select:none;cursor:default;
+  background:linear-gradient(180deg,#eaf4ff 0%,#f6faff 55%,#eef5fd 100%);font-family:inherit;color:#17365d}
+.nr-ov.on{display:flex;animation:nrIn .35s ease both}
+@keyframes nrIn{from{opacity:0}to{opacity:1}}
+.nr-ov *{box-sizing:border-box}
+.nr-col{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.8svh;width:min(1000px,92vw)}
+.nr-ico{width:11svh;height:11svh;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#00b0ff,#0a6cff);
+  box-shadow:0 1.2svh 3svh rgba(10,108,255,.35)}
+.nr-ico svg{width:55%;height:55%;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.nr-ico.pulse{animation:nrPulse 1.8s ease-in-out infinite}
+@keyframes nrPulse{0%,100%{box-shadow:0 1.2svh 3svh rgba(10,108,255,.35),0 0 0 0 rgba(10,108,255,.28)}50%{box-shadow:0 1.2svh 3svh rgba(10,108,255,.35),0 0 0 2.4svh rgba(10,108,255,0)}}
+.nr-h1{margin:0;line-height:1.18;font-weight:800;font-size:clamp(28px,4.6svh,64px);letter-spacing:.2px}
+.nr-sub{margin:0;font-size:clamp(18px,2.7svh,40px);font-weight:600;opacity:.8}
+.nr-card{background:#fff;border-radius:3svh;padding:3svh 4svh;box-shadow:0 1svh 4svh rgba(24,70,130,.12);width:100%;display:flex;flex-direction:column;align-items:center;gap:2.4svh}
+.nr-q{margin:0;font-weight:800;font-size:clamp(24px,3.6svh,52px)}
+.nr-btns{display:flex;flex-direction:column;gap:1.8svh;width:100%}
+.nr-btn{appearance:none;border:0;cursor:pointer;width:100%;min-height:10svh;border-radius:999px;font:inherit;font-weight:800;font-size:clamp(22px,3.3svh,46px);
+  display:flex;align-items:center;justify-content:center;gap:1.6svh;padding:0 4svh;transition:transform .12s ease,box-shadow .12s ease,opacity .2s}
+.nr-btn:active{transform:scale(.975)}
+.nr-btn.primary{color:#fff;background:linear-gradient(90deg,#00b0ff,#0a6cff);box-shadow:0 1svh 2.6svh rgba(10,108,255,.35)}
+.nr-btn.ghost{color:#1c4fd8;background:#fff;box-shadow:inset 0 0 0 .35svh rgba(28,79,216,.35)}
+.nr-btn[disabled]{opacity:.55;pointer-events:none}
+.nr-btn svg{width:3.8svh;height:3.8svh;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.nr-hint{margin:0;font-size:clamp(17px,2.4svh,34px);font-weight:600;opacity:.75;max-width:90%}
+.nr-count{margin:0;font-size:clamp(15px,2.1svh,30px);font-weight:600;opacity:.7}
+.nr-err:empty{display:none}
+.nr-err{margin:0;font-size:clamp(16px,2.3svh,32px);font-weight:700;color:#c62828}
+/* layar 'kembali ke lobi': kartu status di kiri, peta di kanan */
+.nr-ret{width:94vw;height:100%;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.75fr);gap:2.4svh;align-items:center}
+.nr-ret .nr-card{padding:4svh 3svh}
+.nr-lock{display:inline-flex;align-items:center;gap:1.2svh;padding:1svh 2.2svh;border-radius:999px;background:#fff4e0;color:#9a5b00;font-weight:700;font-size:clamp(15px,2.1svh,30px)}
+.nr-lock svg{width:2.6svh;height:2.6svh;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.nr-mapbox{height:100%;min-height:0;display:flex}
+.nr-mapbox .nav-map-panel{grid-column:auto;grid-row:auto;flex:1 1 auto;height:auto;margin:0;width:100%}
+@media (max-aspect-ratio:5/4){.nr-ret{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}}

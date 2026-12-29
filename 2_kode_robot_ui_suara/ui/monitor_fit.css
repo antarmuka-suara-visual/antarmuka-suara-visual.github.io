@@ -1,0 +1,10 @@
+/* Penyesuaian monitor besar (layar Jetson 1920x1200): isi layar lebih besar, band bawah kosong dibuat tipis.
+   Hanya untuk layar landscape >= 1600x1000; layar lebih kecil tidak berubah sama sekali. */
+@media (min-width: 1600px) and (min-height: 1000px) and (orientation: landscape) {
+  .campus-app { --footer-height: 28px; }
+  .campus-app .welcome-scene, .campus-app .home-actions { zoom: 1.3; }
+  .campus-app .destination-grid { zoom: 1.45; }
+  .campus-app .lecturer-content { zoom: 1.35; }
+  .campus-app .detail-content { zoom: 1.25; }
+  .campus-app .talk-content, .campus-app .arrival-content { zoom: 1.3; }
+}

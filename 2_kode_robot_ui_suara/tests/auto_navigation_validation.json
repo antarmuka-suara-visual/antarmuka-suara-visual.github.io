@@ -1,0 +1,66 @@
+{
+  "cases": [
+    {
+      "name": "Dr. Susijanto Tri Rasmana, S.Kom., MT.",
+      "phase_at_navigation": "speaking",
+      "tts_done": false,
+      "navigation_requests": 1
+    },
+    {
+      "name": "Dr. Ubaidillah Umar, S.ST., M.T.",
+      "phase_at_navigation": "speaking",
+      "tts_done": false,
+      "navigation_requests": 1
+    },
+    {
+      "name": "Mohamad Yani, S.ST., M.Phil., Ph.D.",
+      "phase_at_navigation": "speaking",
+      "tts_done": false,
+      "navigation_requests": 1
+    },
+    {
+      "name": "Pangestu Widodo, S.T., M.Kom",
+      "phase_at_navigation": "speaking",
+      "tts_done": false,
+      "navigation_requests": 1
+    },
+    {
+      "name": "Eka Sari Oktarina, S.Kom., M.Eng.",
+      "phase_at_navigation": "speaking",
+      "tts_done": false,
+      "navigation_requests": 1
+    },
+    {
+      "name": "Fanda Lyta Suzayanti, S.T., M.T",
+      "phase_at_navigation": "speaking",
+      "tts_done": false,
+      "navigation_requests": 1
+    },
+    {
+      "name": "Ardiansyah Al Farouq, S.ST., M.T.",
+      "phase_at_navigation": "speaking",
+      "tts_done": false,
+      "navigation_requests": 1
+    },
+    {
+      "name": "Dr. Moch. Iskandar Riansyah, S.ST., M.T.",
+      "phase_at_navigation": "speaking",
+      "tts_done": false,
+      "navigation_requests": 1
+    },
+    {
+      "name": "Dr. Chaironi Latif, S.Si",
+      "phase_at_navigation": "speaking",
+      "tts_done": false,
+      "navigation_requests": 1
+    },
+    {
+      "name": "Dr. Isa Hafidz, ST., MT.",
+      "phase_at_navigation": "speaking",
+      "tts_done": false,
+      "navigation_requests": 1
+    }
+  ],
+  "ask_location_does_not_navigate": true,
+  "errors": []
+}

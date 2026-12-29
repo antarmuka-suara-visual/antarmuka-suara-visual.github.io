@@ -1,0 +1,37 @@
+{
+  "_catatan": "Koordinat frame 'map' peta lab_ros_trial (LTC Mapping GUI), titik dari peta_titik_dosenterbaru.yaml 30 Okt 11:28. Pak Pang = 'pang pangestu' di GUI. Lobi = titik awal (0,0,0). Titik dosen dipakai bila ada; null = belum siap.",
+  "frame": "map",
+  "peta": "lab_ros_trial",
+  "waypoints": {
+    "wp_lobi": {
+      "x": -0.8155,
+      "y": -0.2392,
+      "yaw": -1.7261,
+      "ruang": "Lobi (titik pulang robot)"
+    },
+    "wp_komputer": {
+      "x": null,
+      "y": null,
+      "yaw": null,
+      "ruang": "Ruang Teknik Komputer"
+    },
+    "wp_elektro": {
+      "x": null,
+      "y": null,
+      "yaw": null,
+      "ruang": "Ruang Teknik Elektro"
+    }
+  },
+  "dosen": {
+    "Pak Pang": {
+      "x": 3.8076,
+      "y": -0.0834,
+      "yaw": 0.0087
+    },
+    "Pak Yani": {
+      "x": -1.0752,
+      "y": 1.7,
+      "yaw": -3.1416
+    }
+  }
+}

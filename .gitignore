@@ -1,0 +1,8 @@
+__pycache__/
+*.onnx
+*.task
+.venv/
+*.env
+*secret*
+!**/secret.py
+dosen_foto.js

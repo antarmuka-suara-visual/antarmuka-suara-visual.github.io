@@ -1,0 +1,8 @@
+# Laptop (x86_64 + NVIDIA): pip install -r requirements.txt
+# Jetson Orin Nano: lihat README.md (PyTorch & onnxruntime-gpu harus build khusus JetPack)
+ultralytics
+opencv-python
+mediapipe
+onnxruntime
+pyyaml
+numpy

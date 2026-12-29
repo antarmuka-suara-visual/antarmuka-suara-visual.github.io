@@ -1,0 +1,122 @@
+camera:
+  url:                     # kosong = kamera lokal; mode laptop: http://IP_ROBOT:8767/stream (rahasia dibaca otomatis)
+  secret_file: ~/.robot_presence_secret
+  name_match: BRIO         # dicari otomatis lewat nama; jika kosong pakai "device"
+  device: /dev/video2      # cadangan / manual
+  width: 1280
+  height: 720
+  fps: 30
+  hfov_deg: 78             # FOV bawaan Brio di Linux
+
+detector:
+  model_path: models/yolo11n_640.onnx   # Jetson: models/yolo11n_480.onnx bila perlu lebih ringan
+  conf: 0.4                # skor minimal untuk membuka track baru
+  conf_low: 0.15           # deteksi berskor rendah dipakai hanya untuk mempertahankan track
+  nms_iou: 0.5
+  threads:                 # kosong = otomatis; di Jetson sebaiknya 2-3 agar Nav2 tidak kekurangan CPU
+
+tracker:
+  match_iou: 0.3
+  min_hits: 2              # deteksi berturut-turut sebelum ID diberikan
+  max_age_frames: 15       # track dibuang setelah sekian frame tanpa deteksi (pendek: orang lain yang masuk ke posisi yang sama tidak mewarisi ID)
+  coast_frames: 3          # kotak prediksi tetap dilaporkan selama kedipan singkat (bukan langsung hilang)
+
+face:
+  model_path: models/face_landmarker.task
+  embed_model_path: models/w600k_r50.onnx
+  real_eye_corner_dist_m: 0.090   # kalibrasi dengan calibrate.py
+  max_faces: 4             # maksimal wajah diproses per frame (orang terbesar dulu); ruang ramai butuh lebih dari 2
+  every_n: 2               # saat LOCKED stabil, wajah dihitung tiap N frame
+  embed_max_yaw_deg: 35    # embedding hanya diambil jika wajah cukup frontal
+  embed_min_eye_px: 20
+
+zones:
+  near_m: 1.5              # engaged (disapa) hanya bila menatap robot DAN lebih dekat dari 1 m (jarak dari wajah); lebih jauh tidak disapa
+  near_exit_m: 1.9         # hanya untuk MEMPERTAHANKAN status engaged sesudah disapa (menatap lama dihitung hanya di dalam near_m)
+  lock_max_m: 2.2          # pengguna robot (dikunci saat robot dipakai) harus lebih dekat dari ini
+  approach_delta_m: 0.15
+
+attention:
+  max_yaw_deg: 20
+  max_pitch_deg: 20
+
+lock:
+  engage_hold_s: 1.5       # harus menatap robot TERUS-MENERUS selama ini baru disapa (menoleh sebentar tidak disapa)
+  engage_gap_s: 0.4        # kedipan deteksi/tatapan sesingkat ini tidak memutus hitungan menatap lama
+  engage_frames: 8         # frame berturut-turut (menatap + dekat + wajah terbaca)
+  lost_short_s: 1.0        # setelah ini status SEARCHING (re-lock sudah dicoba sejak hilang)
+  give_up_s: 30.0
+  give_up_busy_s: 120.0    # idem, tetapi saat robot masih dipakai (mengantar): harus lebih lama dari PRESENCE_HOLD_MAX_S (45 dtk)
+  idle_release_s: 25       # kunci dilepas bila robot TIDAK dipakai selama ini (robot melaporkan 'dipakai'); tak diketahui = tidak dilepas
+  lost_release_s: 8        # target hilang & robot tidak dipakai: lepas lebih cepat
+  lock_window_s: 12        # kunci hanya dibuat dalam jendela ini sejak robot mulai dipakai
+  engage_drop_s: 1.0       # engaged berakhir bila orang yang tadi menatap tidak lagi dekat selama ini (cepat tahu orang yang disapa sudah pergi)
+  visit_gap_s: 8           # jeda tanpa engaged yang memisahkan dua kunjungan (masing-masing disapa sekali)
+  profile_samples: 12
+  profile_add_interval_s: 0.5
+  # identitas via face embedding (cosine similarity)
+  face_accept: 0.45        # minimal untuk dianggap target
+  face_reverify: 0.50      # pembuktian ULANG identitas (habis berdempetan/gap/re-lock) butuh skor wajah setinggi ini
+  face_margin: 0.06        # harus unggul dari kandidat kedua
+  face_confirm_frames: 3   # frame berturut-turut sebelum re-lock
+  face_mismatch: 0.35      # di bawah ini = bukan target
+  verify_max_yaw_deg: 25   # mismatch wajah hanya dihitung jika wajah cukup frontal
+  learn_cloth_min: 0.60    # galeri tubuh hanya belajar tampilan baru bila pakaian konsisten dengan pengguna (cegah galeri tercemar orang lain)
+  overlap_iou: 0.15        # 'berdempetan' = kotak bertumpuk IoU >= ini (berdiri berdampingan tidak dihitung)
+  verify_margin: 0.10      # wajah pengguna harus lebih tinggi sekian dari skor wajah semua orang lain agar terverifikasi
+  verify_body_margin: 0.15 # idem untuk tubuh+pakaian (tanpa wajah)
+  switch_frames: 8         # frame berturut-turut identitas pengguna terbukti ada pada track LAIN sebelum kunci dipindah (ID tertukar)
+  switch_face_min: 0.55    # skor wajah minimal orang lain agar kunci boleh dipindah ke dia
+  switch_face_margin: 0.15 # dan harus lebih tinggi sekian dari skor wajah track yang sekarang
+  switch_body_min: 0.85    # tanpa wajah: tubuh+pakaian minimal; keamanan dijaga oleh selisih terhadap track sekarang dan kandidat lain
+  switch_body_margin: 0.20 # dan lebih tinggi sekian dari track yang sekarang
+  gap_untrust_frames: 4    # track tersambung lagi setelah hilang >= sekian frame: identitas harus dibuktikan ulang (jangan dipercaya begitu saja)
+  body_reverify: 0.85      # tanpa wajah: kemiripan tubuh+pakaian di atas ini membuktikan identitas lagi
+  verify_frames: 10        # frame mismatch BERKUALITAS berturut-turut = target dianggap hilang (ID tertukar)
+  verify_max_pitch_deg: 20 # wajah menunduk/mendongak lebih dari ini tidak sah sebagai bukti 'bukan target'
+  verify_trusted_factor: 3 # track tepercaya & sendirian di bingkai: bukti mismatch dikali ini (ID hampir mustahil tertukar)
+  # identitas via embedding tubuh (OSNet) - dipakai saat wajah tidak terlihat (mis. membelakangi kamera)
+  body_reid: true
+  body_embed_weight: 0.65  # bobot OSNet vs pakaian (warna+pola) pada skor tubuh gabungan
+  clothing_veto: 0.40      # kemiripan pakaian di bawah ini = pasti bukan target (skor tubuh ditekan)
+  body_accept: 0.80        # minimal kemiripan tubuh untuk re-lock
+  body_margin: 0.08        # harus unggul dari kandidat lain yang sedang terlihat
+  body_neg_margin: 0.06    # harus lebih mirip target daripada orang-orang lain yang pernah terlihat (kohort)
+  body_confirm_frames: 8
+  body_mismatch: 0.50      # track tidak tepercaya & skor di bawah ini = bukan target
+  body_verify_frames: 10
+  negative_samples: 40
+  negative_interval_s: 1.0
+  body_profile_samples: 24
+  body_add_interval_s: 0.4
+
+body:
+  model_path: models/osnet_ain_x0_5.onnx
+  max_bodies: 4            # maksimal orang di-embed per frame
+  min_h_px: 120            # bbox lebih pendek dari ini dilewati
+  occlusion_iou: 0.25      # bbox tumpang tindih lebih dari ini = ciri tercampur, dilewati
+
+# ---- integrasi dengan robot ----
+robot:
+  mode: remote             # remote = video dari robot, laptop memproses | local = kamera lokal (dijalankan di robot)
+  host: 192.168.77.1       # Jetson 1 lewat kabel LAN
+  stream_port: 8767
+  presence_port: 8766
+
+output:
+  url: http://127.0.0.1:8766/presence      # diisi otomatis dari robot.host pada mode remote
+  secret_file: ~/.robot_presence_secret
+  heartbeat_hz: 10
+  timeout_s: 1.5
+
+service:
+  fps_active: 12           # ada orang / sedang terkunci
+  fps_idle: 5              # tidak ada orang: hemat CPU
+  watchdog_s: 25           # satu putaran persepsi tak selesai dalam waktu ini (GPU/inferensi menggantung) -> keluar & dimulai ulang
+  max_rss_mb: 2500         # lewat batas ini layanan keluar dan dimulai ulang bersih
+
+stream:                    # dipakai camera_stream.py di ROBOT (argumen CLI menimpa)
+  width: 960
+  height: 540
+  fps: 15
+  port: 8767

@@ -1,0 +1,12 @@
+{
+  "test_idle_seconds": 2,
+  "production_default_seconds": 10,
+  "checks": [
+    "Does not cut off arrival announcement",
+    "Pointer activity resets idle timeout",
+    "Arrival returns to idle without a click",
+    "Old arrival timer does not interrupt next user",
+    "Manual return still works"
+  ],
+  "errors": []
+}

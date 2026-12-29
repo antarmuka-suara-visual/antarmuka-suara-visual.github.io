@@ -1,0 +1,26 @@
+{
+  "_catatan": "Titik untuk peta FIXV2_JOSS_semantik. Isi dengan `robot titik-impor` atau `robot titik-set`. Kosong (null) = belum siap; robot tidak bergerak ke sana.",
+  "frame": "map",
+  "peta": "FIXV2_JOSS_semantik",
+  "waypoints": {
+    "wp_lobi": {
+      "x": 0.0,
+      "y": 0.0,
+      "yaw": 0.0,
+      "ruang": "Lobi (titik awal)"
+    },
+    "wp_komputer": {
+      "x": null,
+      "y": null,
+      "yaw": null,
+      "ruang": "Ruang Teknik Komputer"
+    },
+    "wp_elektro": {
+      "x": null,
+      "y": null,
+      "yaw": null,
+      "ruang": "Ruang Teknik Elektro"
+    }
+  },
+  "dosen": {}
+}

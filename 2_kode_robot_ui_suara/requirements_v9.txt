@@ -1,0 +1,7 @@
+numpy
+sounddevice
+soundfile
+faster-whisper
+supertonic
+onnxruntime
+# Desktop opsional: python -m pip install pywebview

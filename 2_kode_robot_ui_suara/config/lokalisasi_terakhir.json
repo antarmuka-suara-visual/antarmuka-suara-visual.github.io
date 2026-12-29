@@ -1,0 +1,31 @@
+{
+  "x": 1.209,
+  "y": -1.094,
+  "yaw": -0.503,
+  "ok": true,
+  "skor": 0.747,
+  "kandidat_lain": 0.679,
+  "catatan": "cocok dengan peta navigasi FIXV2_JOSS_v3_aman (skor 0.75, kandidat lain 0.68)",
+  "peta": "FIXV2_JOSS_v3_aman",
+  "detik": 1.75,
+  "alternatif": [
+    {
+      "x": 1.21,
+      "y": -1.09,
+      "yaw": -0.5,
+      "skor": 0.747
+    },
+    {
+      "x": 16.65,
+      "y": 1.31,
+      "yaw": -0.92,
+      "skor": 0.679
+    },
+    {
+      "x": 0.78,
+      "y": -3.21,
+      "yaw": 1.42,
+      "skor": 0.662
+    }
+  ]
+}

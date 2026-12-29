@@ -1,0 +1,10 @@
+{
+  "cases": [
+    "transcribing",
+    "thinking",
+    "reply_and_tts_error",
+    "error"
+  ],
+  "technical_messages_hidden": true,
+  "errors": []
+}

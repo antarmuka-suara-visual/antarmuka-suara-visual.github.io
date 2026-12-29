@@ -1,0 +1,82 @@
+================================================================================
+  PETUNJUK MENJALANKAN - ROBOT PEMANDU KAMPUS v9 (TELKOM UNIVERSITY SURABAYA)
+================================================================================
+Proyek ini berisi sistem lengkap Robot Pemandu Kampus mandiri:
+- Antarmuka visual interaktif HTML/CSS/React (dengan animasi lambaian robot v3.6)
+- Suara on-device Cleo (Warm Studio) dengan latensi instan 0 ms
+- Database ruangan dan 10 dosen lengkap (Teknik Komputer & Teknik Elektro)
+- Sistem navigasi simulasi 9 detik (pelepasan, progress dots, sambutan tiba)
+- Mode Berbicara (Speech-to-Text Faster-Whisper + LLM + Text-to-Speech)
+- 100% On-Device & OFFLINE (tanpa memerlukan internet atau API key berbayar)
+
+--------------------------------------------------------------------------------
+A. CARA MENJALANKAN DI WINDOWS (PALING MUDAH)
+--------------------------------------------------------------------------------
+1. Pastikan di laptop/komputer sudah terpasang Python (versi 3.9 s/d 3.12).
+   (Saat instalasi Python, pastikan opsi "Add Python to PATH" dicentang).
+
+2. Klik 2x (double-click) pada file:
+   👉 2_JALANKAN_ROBOT.bat
+   (File ini akan otomatis mendeteksi modul Python yang dibutuhkan, menginstalnya 
+   jika belum ada, menyalakan server lokal, lalu otomatis membuka browser Anda 
+   ke alamat: http://127.0.0.1:8000/).
+
+   *Catatan opsional: Anda juga bisa klik "1_INSTALL_DEPENDENCIES.bat" terlebih 
+   dahulu jika ingin menginstal modul secara terpisah.
+
+--------------------------------------------------------------------------------
+B. CARA MENJALANKAN DI LINUX / UBUNTU
+--------------------------------------------------------------------------------
+1. Buka terminal di dalam folder proyek ini.
+2. Jalankan instalasi dependensi sistem dan Python:
+   $ bash setup_linux.sh
+3. Jalankan server robot:
+   $ bash run_linux.sh
+4. Buka browser dan arahkan ke: http://127.0.0.1:8000/
+
+--------------------------------------------------------------------------------
+C. CARA MENJALANKAN LEWAT TERMINAL / COMMAND PROMPT (MANUAL)
+--------------------------------------------------------------------------------
+1. Instal kebutuhan pustaka:
+   pip install -r requirements_v9.txt
+
+2. Jalankan server:
+   python Robot_Pemandu_v9.py --port 8000
+
+3. Buka browser: http://127.0.0.1:8000/
+
+--------------------------------------------------------------------------------
+D. FITUR-FITUR YANG BISA DICOBA DI LAYAR
+--------------------------------------------------------------------------------
+1. Sentuh Layar Siaga (Idle Screen):
+   Tekan tombol lingkaran merah "Sentuh untuk Memulai". Cleo akan menyapa 
+   dengan ramah: "Halo semuanya! Selamat datang di Telkom University..."
+
+2. Sentuh Karakter Robot Animasi:
+   Klik langsung pada karakter robot di layar. Karakter robot akan melambaikan 
+   tangannya secara dinamis dan Cleo menyapa balik dengan suara bersahabat.
+
+3. Memilih Jurusan & Dosen:
+   Masuk menu "Pilih Tujuan", pilih jurusan (Teknik Komputer / Teknik Elektro), 
+   lalu klik nama dosen yang ingin dikunjungi. Cleo akan menyebutkan nama dan 
+   gelar dosen secara natural.
+
+4. Navigasi Simulasi:
+   Tekan tombol biru "Mulai Navigasi". Robot memandu selama 9 detik dengan 
+   animasi progress dots, lalu mengumumkan ketibaan di ruangan tujuan.
+
+5. Mode Berbicara (Mikrofon):
+   Tekan menu "Berbicara" di layar utama, tekan ikon mikrofon, lalu ucapkan 
+   pertanyaan (misal: "Di mana ruangan Pak Sus?" atau "Antarkan saya ke Lobi"). 
+   Suara Anda akan diproses dan dibalas langsung oleh Cleo.
+
+--------------------------------------------------------------------------------
+E. STRUKTUR FOLDER PENTING
+--------------------------------------------------------------------------------
+- Robot_Pemandu_v9.py       : Server backend utama dan launcher aplikasi.
+- ui/                       : Berisi file antarmuka web animasi v3.6.
+- audio/tts_cache/          : 32 file audio ucapan baku (0 ms latency).
+- database/robot.db         : Basis data SQLite daftar dosen dan ruangan kampus.
+- src/supertonic_tts.py     : Mesin Text-to-Speech lokal beresolusi tinggi.
+- requirements_v9.txt       : Daftar pustaka Python yang dibutuhkan.
+================================================================================

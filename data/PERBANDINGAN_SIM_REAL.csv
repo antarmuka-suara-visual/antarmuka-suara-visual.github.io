@@ -1,0 +1,9 @@
+no,tahap,harapan,sim_jam,sim_hasil,real_jam,real_hasil
+1,"Pengguna dikunci, robot berangkat",dikunci lalu berangkat,13:14:41,sesuai,13:52:03,sesuai
+2,Orang menghalangi di lorong,"berhenti, bilang permisi, lalu terima kasih",-,tidak diuji (mode simulasi),13:52:10,"sesuai: berhenti, permisi; terima kasih 2,5 s kemudian (orang terdeteksi LiDAR 0,68 m)"
+3,Pengguna pergi,robot berhenti menunggu,13:14:50,"sesuai: 2,0 s sejak tak terlihat",13:52:36,"sesuai: 2,0 s sejak tak terlihat"
+4,"Dua orang lain, pengguna belum ada","tidak diterima, robot tetap berhenti",sekitar 13:15:07,sesuai: sekitar 8 s,sekitar 13:52:46,sesuai: sekitar 12 s
+5,Pengguna bergabung (3 orang),"pengguna dikenali, lanjut",13:15:16,"sesuai: wajah 0,84",13:52:59,"sesuai: wajah 0,84"
+6,"Pengguna pergi, orang lain di depan kamera",tidak diterima,13:15:35,"sesuai: 1 orang, sekitar 6 s",13:53:15,"sesuai: 2 orang, lalu 1 orang lain sampai robot menyerah"
+7,Pengguna tidak kembali,"mengingatkan, menyerah, mulai pulang",13:16:38,"sesuai: ingatkan 15,1 s; menyerah 45,0 s; mulai pulang",13:54:01,"sesuai: ingatkan 15,4 s; menyerah 45,4 s; mulai pulang"
++,Tambahan: pengguna sempat tak terlihat lalu kembali,"berhenti, lalu lanjut",13:15:42,"sesuai: wajah 0,76",13:52:14 / 13:52:23,"sesuai: wajah 0,65"

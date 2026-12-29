@@ -1,0 +1,42 @@
+{
+  "_catatan": "Titik untuk peta FIXV2_JOSS_kamera. Isi dengan `robot titik-impor` atau `robot titik-set`. Kosong (null) = belum siap; robot tidak bergerak ke sana.",
+  "frame": "map",
+  "peta": "FIXV2_JOSS_kamera",
+  "waypoints": {
+    "wp_lobi": {
+      "x": 34.33,
+      "y": -5.8146,
+      "yaw": 0.0384,
+      "ruang": "Lobi (titik pulang robot)"
+    },
+    "wp_komputer": {
+      "x": null,
+      "y": null,
+      "yaw": null,
+      "ruang": "Ruang Teknik Komputer"
+    },
+    "wp_elektro": {
+      "x": 1.1619,
+      "y": -5.5093,
+      "yaw": 1.5917,
+      "ruang": "Ruang Teknik Elektro"
+    }
+  },
+  "dosen": {
+    "Pak Rian": {
+      "x": 0.1317,
+      "y": -1.4361,
+      "yaw": -1.6842
+    },
+    "Pak Isa": {
+      "x": 1.7132,
+      "y": -4.0948,
+      "yaw": 1.3265
+    },
+    "Pak Roni": {
+      "x": 2.1868,
+      "y": -0.6427,
+      "yaw": 1.5708
+    }
+  }
+}

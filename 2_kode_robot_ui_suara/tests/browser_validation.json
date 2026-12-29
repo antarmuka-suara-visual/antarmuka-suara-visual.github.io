@@ -1,0 +1,72 @@
+{
+  "visual": [
+    [
+      "idle",
+      null
+    ],
+    [
+      "home",
+      null
+    ],
+    [
+      "destinations",
+      null
+    ],
+    [
+      "computer_lecturers",
+      null
+    ],
+    [
+      "detail_Pak_Sus",
+      null
+    ],
+    [
+      "detail_Pak_Ubai",
+      null
+    ],
+    [
+      "detail_Pak_Yani",
+      null
+    ],
+    [
+      "detail_Pak_Pang",
+      null
+    ],
+    [
+      "detail_Bu_Orin",
+      null
+    ],
+    [
+      "detail_Bu_Fanda",
+      null
+    ],
+    [
+      "detail_Pak_Al",
+      null
+    ],
+    [
+      "electrical_lecturers",
+      null
+    ],
+    [
+      "detail_Pak_Rian",
+      null
+    ],
+    [
+      "detail_Pak_Roni",
+      null
+    ],
+    [
+      "detail_Pak_Isa",
+      null
+    ],
+    [
+      "talk",
+      null
+    ]
+  ],
+  "errors": [],
+  "integration": "passed",
+  "manual_announcement_events": 15,
+  "voice_navigation_no_duplicate": true
+}
