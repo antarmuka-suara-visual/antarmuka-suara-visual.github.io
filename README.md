@@ -1,49 +1,49 @@
-# Antarmuka Suara dan Layar Sentuh untuk Robot Pemandu Dalam Ruangan
+# Integrated Voice and Touchscreen Interface for an Indoor Guide Robot
 
-Source code bagian antarmuka suara, layar sentuh, dan kamera pada robot pemandu Tela.
+Source code for the voice interface, touchscreen UI, and camera perception modules of the Tela indoor guide robot.
 
-> **Antarmuka Suara dan Layar Sentuh Terintegrasi pada Robot Pemandu Dalam Ruangan**
+> **Integrated Voice and Touchscreen Interface for an Indoor Guide Robot**
 > Muhammad Rio Fernanda, Mohamad Yani, Moch. Iskandar Riansyah, Naoyuki Kubota, Fajar Hidayatullah, Bharata Kukuh Hariyanto
 
-![Judul](static/images/thumbnail.jpg)
+![Title](static/images/thumbnail.jpg)
 
-## Alur sistem
+## System Overview
 
 ```mermaid
 flowchart LR
-  M[Mikrofon] --> W[Whisper: suara ke teks]
-  W --> I[Aturan + qwen2.5:1.5b: maksud dan tujuan]
-  T[Layar sentuh] --> D[Tujuan terdaftar]
+  M[Microphone] --> W[Whisper: speech to text]
+  W --> I[Rules + qwen2.5:1.5b: intent & destination]
+  T[Touchscreen] --> D[Registered destination]
   I --> D
-  D --> N[Navigasi Nav2]
-  I --> S[Supertonic: jawaban suara]
-  C[Kamera Brio] --> Y[YOLO11n + face embedding]
-  Y --> K[Kunci pengguna, berhenti menunggu]
+  D --> N[Nav2 navigation]
+  I --> S[Supertonic: spoken response]
+  C[Brio camera] --> Y[YOLO11n + face embedding]
+  Y --> K[User lock, stop and wait]
   K --> N
 ```
 
-*Planner navigasi DBL-GNG tidak termasuk dalam repositori ini.*
+*The DBL-GNG navigation planner is not included in this repository.*
 
-## Isi repositori
+## Repository Structure
 
-| Folder | Isi | Dijalankan di |
+| Folder | Contents | Runs on |
 |---|---|---|
-| `2_kode_robot_ui_suara` | Antarmuka, mikrofon, perintah suara, jembatan navigasi | Jetson 1 |
-| `3_kode_kamera_yolo` | Deteksi orang, wajah, kunci pengguna | Jetson 2 |
-| `4_kode_layanan_suara_jetson2` | Layanan Whisper dan Supertonic | Jetson 2 |
-| `data` | Hasil, protokol, dan alat pengujian | |
+| `2_kode_robot_ui_suara` | Touchscreen UI, microphone, voice commands, navigation bridge | Jetson 1 |
+| `3_kode_kamera_yolo` | Person detection, face/body embeddings, user lock | Jetson 2 |
+| `4_kode_layanan_suara_jetson2` | Whisper STT and Supertonic TTS service | Jetson 2 |
+| `data` | Evaluation results, test protocols, and analysis scripts | |
 
 ## Setup
 
 ```bash
-# antarmuka dan suara
+# Voice and touchscreen interface
 cd 2_kode_robot_ui_suara
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements_v9.txt
 ```
 
 ```bash
-# kamera (dari folder utama, di terminal baru)
+# Camera perception (from repository root, in a new terminal)
 cd 3_kode_kamera_yolo
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
@@ -52,31 +52,31 @@ pip install -r requirements.txt
 ## Run
 
 ```bash
-# di folder 2_kode_robot_ui_suara, lalu buka http://127.0.0.1:8000/
+# Inside 2_kode_robot_ui_suara, then open http://127.0.0.1:8000/
 python Robot_Pemandu_v9.py --port 8000
 ```
 
 ```bash
-# di folder 3_kode_kamera_yolo (q keluar, r reset kunci)
+# Inside 3_kode_kamera_yolo (q to quit, r to reset user lock)
 python main.py
 ```
 
-Model (`.pt`, `.onnx`, `.task`, Whisper, Ollama) tidak disertakan dan perlu disiapkan sendiri. Perintah di atas belum diuji dari salinan repositori ini.
+Model files (`.pt`, `.onnx`, `.task`, Whisper, Ollama) are not included and must be prepared separately. The commands above have not yet been tested directly from a fresh clone of this repository.
 
-## Port layanan
+## Service Ports
 
-| Layanan | Port |
+| Service | Port |
 |---|---|
-| Antarmuka web | 8000 |
-| Kehadiran pengguna dari kamera | 8766 |
-| Video kamera Brio | 8767 |
-| Suara (STT dan TTS) | 8768 |
+| Web UI | 8000 |
+| User presence from camera | 8766 |
+| Brio camera stream | 8767 |
+| Voice service (STT & TTS) | 8768 |
 | Ollama | 11434 |
 
-## Hasil pengujian
+## Evaluation Results
 
-39 dari 45 perintah suara benar (86,7%), WER 13,7%, median respons 0,9 s. Satu penutur, mode simulasi, kamera mati. Rincian ada di folder `data`.
+39 of 45 voice commands were handled correctly (86.7%), with a WER of 13.7% and a median response time of 0.9 s (single speaker, simulation mode, camera disabled). Camera greetings behaved as expected in 15 of 18 trials (one person). Detailed tables and scripts are available in the `data` folder.
 
-## Lisensi pihak ketiga
+## Third-Party License
 
-YOLO11n dari Ultralytics berlisensi AGPL-3.0.
+YOLO11n by Ultralytics is licensed under AGPL-3.0.

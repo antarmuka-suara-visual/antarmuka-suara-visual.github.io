@@ -1,118 +1,114 @@
-# Kamera pemandu (Logitech BRIO)
+# Guide Camera (Logitech BRIO)
 
-Mendeteksi orang, mengunci pengguna robot (menatap + dekat), memverifikasi identitas lewat face embedding,
-dan mencari/mengunci ulang jika hilang.
+Detects people, locks onto the robot user (facing + near), verifies identity via face embeddings,
+and searches for / re-locks the user if lost.
 
-## Jalankan (laptop)
+## Run (Laptop)
 ```bash
 cd ~/kamera_pemandu
-./.venv/bin/python main.py              # preview; q = keluar, r = reset kunci
-./.venv/bin/python main.py --no-gui     # hanya event JSON
-./.venv/bin/python calibrate.py 1.0     # kalibrasi jarak (berdiri 1.0 m dari lensa)
-./.venv/bin/python tests_state_machine.py   # tes logika tanpa kamera
+./.venv/bin/python main.py                  # preview; q = quit, r = reset lock
+./.venv/bin/python main.py --no-gui         # JSON events only
+./.venv/bin/python calibrate.py 1.0         # distance calibration (stand 1.0 m from lens)
+./.venv/bin/python tests_state_machine.py   # state-machine unit tests without camera
 ```
-Preview: kotak hijau tebal = target terkunci, `ID` = embedding wajah terbaca, `match` = kemiripan dengan target.
+Preview: thick green box = locked target, `ID` = readable face embedding, `match` = similarity to target.
 
-## State
+## States
 `IDLE → DETECTED → APPROACHING → LOCKED → LOST_SHORT → SEARCHING → IDLE`
-- Kunci butuh: jarak < `near_m`, menatap kamera, wajah terbaca, selama `engage_frames`.
-- Saat LOCKED identitas dicek terus; jika wajah di track target tidak cocok `verify_frames` frame berturut-turut → `target_lost (identity_mismatch)`.
-- Re-lock dicoba sejak hilang: wajah harus ≥ `face_accept`, unggul `face_margin` dari kandidat lain, selama `face_confirm_frames` frame.
-- Wajah tidak terlihat (mis. pengguna membelakangi kamera): identitas memakai **embedding tubuh** (OSNet-AIN). Galeri tubuh belajar dari berbagai sudut selama target terkunci dan track kontinu, jadi tampak belakang ikut dipelajari saat pengguna berbalik.
-- Wajah terlihat selalu menang atas tubuh (wajah bisa memveto). Jika sempat salah re-lock lewat tubuh (mis. baju kembar), wajah mengoreksinya begitu terlihat.
-- Orang yang berdempetan (bbox tumpang tindih) tidak di-embed supaya ciri tidak tercampur.
-- **Pakaian eksplisit** (`guide/clothing.py`): warna (hue + hitam/abu/putih, pembobotan lembut agar tahan eksposur) dan pola (arah tepi, kerapatan tepi) untuk atasan dan bawahan. Bawahan dilewati jika badan terpotong batas bawah frame. Skor tubuh = `body_embed_weight`·OSNet + (1−bobot)·pakaian; pakaian yang jelas beda (`clothing_veto`) menekan skor.
-- **Kohort**: orang lain yang terlihat bersama target (track tepercaya) disimpan; kandidat harus lebih mirip target daripada mereka (`body_neg_margin`). Track yang pernah bersama target di-blacklist.
-- **`verified`**: re-lock lewat tubuh berstatus `verified=false` sampai wajah cocok terlihat (event `target_verified`). Robot sebaiknya menunda aksi besar (bicara panjang, bergerak jauh) sampai `verified=true`.
+- Locking requires: distance < `near_m`, facing the camera, readable face, held for `engage_frames`.
+- While `LOCKED`, identity is checked continuously; if the target track's face mismatches for `verify_frames` consecutive frames → `target_lost (identity_mismatch)`.
+- Re-lock attempts start immediately after loss: face must be ≥ `face_accept` and exceed other candidates by `face_margin` for `face_confirm_frames`.
+- When the face is hidden (e.g., user turns away): identity uses **body embeddings** (OSNet-AIN). The body gallery learns multiple angles continuously while locked, including back views when the user turns around.
+- Visible face always overrides body (face veto). If body matching mistakenly re-locks (e.g., identical outfits), the face corrects it once visible.
+- Overlapping people (touching bounding boxes) are not embedded to prevent mixing features.
+- **Explicit clothing features** (`guide/clothing.py`): color (hue + black/gray/white, softly weighted for exposure robustness) and pattern (edge orientation & density) for upper and lower garments. Lower garment is skipped when cropped by the bottom frame edge. Body score = `body_embed_weight`·OSNet + (1−weight)·clothing; clearly different clothing suppresses the score (`clothing_veto`).
+- **Cohort**: other people seen alongside the target (trusted tracks) are stored; candidates must match the target better than the cohort (`body_neg_margin`). Tracks previously seen alongside the target are blacklisted.
+- **`verified`**: body-based re-locks carry `verified=false` until a matching face is seen (`target_verified`). The robot should hold major actions (long speech, moving far) until `verified=true`.
 
-## Event (JSON)
+## Events (JSON)
 `person_detected, person_approaching, person_engaged, target_lost{reason}, searching, target_reacquired{how,score,verified}, target_verified, give_up, person_lost_before_lock`
 
-## Pindah ke Jetson Orin Nano
-1. Salin folder ini (tanpa `.venv`). Model `.task` dan `.onnx` di `models/` ikut (`face_landmarker.task`, `w600k_mbf.onnx`, `osnet_ain_x0_5.onnx`).
-2. Pasang PyTorch + torchvision build JetPack (dari NVIDIA/jetson-ai-lab), lalu:
-   `pip install ultralytics opencv-python-headless mediapipe pyyaml` dan `onnxruntime-gpu` build Jetson (opsional; CPU juga cukup untuk embedding).
-3. `python export_tensorrt.py` (sekali) → ubah `detector.model` di `config.yaml` ke `yolo11n.engine`.
-4. Kamera dicari otomatis lewat nama (`camera.name_match: BRIO`); tidak perlu mengubah `/dev/videoN`.
+## Deploying to Jetson Orin Nano
+1. Copy this folder (without `.venv`). Keep the `.task` and `.onnx` models in `models/` (`face_landmarker.task`, `w600k_mbf.onnx`, `osnet_ain_x0_5.onnx`).
+2. Install JetPack-built PyTorch + torchvision (from NVIDIA/jetson-ai-lab), then:
+   `pip install ultralytics opencv-python-headless mediapipe pyyaml` and Jetson `onnxruntime-gpu` (optional; CPU suffices for embeddings).
+3. Run `python export_tensorrt.py` once, then update `detector.model` in `config.yaml` to `yolo11n.engine`.
+4. The camera is discovered automatically by name (`camera.name_match: BRIO`); no hardcoded `/dev/videoN` needed.
 5. ROS 2: `source /opt/ros/humble/setup.bash && python3 ros2/guide_node.py --ros-args -p config:=config.yaml`
-   → topic `/guide/event` dan `/guide/state` (String JSON).
-6. Headless di robot: pakai `--no-gui`.
+   → publishes to `/guide/event` and `/guide/state` (JSON strings).
+6. Headless on the robot: pass `--no-gui`.
 
-Catatan: wheel MediaPipe aarch64 ada untuk Python 3.10 (JetPack 6). Jika gagal dipasang, ganti modul wajah di `guide/perception.py` (`_face_info`) — hanya fungsi itu yang bergantung pada MediaPipe.
+Note: MediaPipe `aarch64` wheels target Python 3.10 (JetPack 6). If unavailable, replace only `_face_info` in `guide/perception.py`.
 
-## Model Re-ID tubuh
-`models/osnet_ain_x0_5.onnx` dibuat dengan `tools/export_reid_onnx.py` (OSNet-AIN Torchreid, MIT, bobot dari LibreYOLO). Bobot dilatih di dataset riset (MSMT17, DukeMTMC-reID, CUHK03) yang punya ketentuan riset; cek ketentuannya jika robot dipakai komersial.
+## Body Re-ID Model
+`models/osnet_ain_x0_5.onnx` is exported via `tools/export_reid_onnx.py` (Torchreid OSNet-AIN, MIT license, weights from LibreYOLO). Weights were trained on research datasets (MSMT17, DukeMTMC-reID, CUHK03); verify their license terms for commercial deployment.
 
-
-## Perintah harian di laptop (terpadu dengan UI + Nav2)
-| Perintah | Fungsi |
+## Daily Laptop Commands (Integrated with UI + Nav2)
+| Command | Function |
 |---|---|
-| `robot nyala` | Nav2 + aplikasi UI + kiosk **+ kamera Brio** (pengalir di robot dibuka sekali, persepsi di laptop). Aman diulang: kamera yang sudah jalan tidak dibuka ulang. Brio tidak terpasang/laptop bermasalah = dilewati, robot tetap normal. |
-| `robot ulang` | Restart aplikasi + kiosk saja. **Kamera tidak disentuh**; layanan laptop menyambung sendiri begitu aplikasi siap. |
-| `robot berhenti` | Hentikan aplikasi + kiosk (ditolak saat mengantar). Kamera dibiarkan jalan. |
-| `robot status` | Kesehatan lengkap, termasuk kamera, status USB, dan layanan kamera di laptop. |
-| `robot kamera status\|nyala\|berhenti\|log\|log-robot` | Kendali kamera saja. |
-| `robot kamera aktifkan` | Kamera menyala otomatis saat laptop login dan Jetson boot (opsional). |
-| `robot kamera pasang` | Salin ulang kode kamera/backend ke robot (tidak restart, tidak membuka kamera). |
+| `robot nyala` | Start Nav2 + UI app + kiosk **+ Brio camera** (robot streamer starts once, laptop perception connects). Safe to re-run. |
+| `robot ulang` | Restart UI app + kiosk only. **Camera is untouched**; perception reconnects automatically. |
+| `robot berhenti` | Stop UI app + kiosk (refused while guiding). Camera keeps running. |
+| `robot status` | Full health check, including camera, USB status, and perception service. |
+| `robot kamera status\|nyala\|berhenti\|log\|log-robot` | Control the camera service only. |
+| `robot kamera aktifkan` | Enable autostart at laptop login and Jetson boot (optional). |
+| `robot kamera pasang` | Redeploy camera/backend code to the robot without restarting. |
 
+## Robot User-Interaction Rules (Camera)
+**Greeting and user locking are decoupled.** Approaching and looking triggers only a greeting; identity locking happens only when the robot is actually used.
 
-## Aturan perilaku robot terhadap pengguna (kamera)
-**Sapaan dan kunci dipisah.** Mendekat dan menatap hanya memicu sapaan. Kunci identitas baru dibuat saat robot benar-benar dipakai.
-
-| Situasi | Perilaku robot |
+| Situation | Robot behavior |
 |---|---|
-| Orang **dekat (<1 m)** dan menatap robot **terus-menerus ±2,5 dtk**, wajah terbaca (**engaged**). Yang menatap dari **jauh tidak disapa**; hitungan menatap hanya berjalan selama ia di dalam 1 m, jadi baru disapa setelah **mendekat**. Menoleh sebentar tidak disapa; kedipan deteksi <0,4 dtk tidak memutus hitungan | Menyapa sekali per **kunjungan** (`welcome`) bila jaraknya <=1,2 m (status engaged dipertahankan sampai 2,0 m setelah disapa), layar pindah ke `home`. **Tidak mengunci siapa pun.** |
-| Sapaan saat robot **sibuk** (mengantar/pulang) atau layar belum kembali ke awal (mis. halaman "tiba") | **Ditunda, bukan dibuang**: begitu robot siap dan layar di awal, orang yang masih berdiri disapa (menunggu sampai 120 dtk). Dibuang hanya bila pengunjung sedang MEMAKAI layar (layar bukan di awal dan disentuh <30 dtk). |
-| Orang pergi <8 dtk lalu kembali | Kunjungan yang sama: tidak disapa ulang. |
-| Orang pergi ≥8 dtk lalu mendekat lagi (mis. setelah diantar dan robot pulang ke lobi) | Kunjungan **baru**: disapa lagi. |
-| Layar disentuh / tujuan ditekan / dialog suara (robot **dipakai**) | Orang **terdekat** (<1,8 m, yang menatap didahulukan) dalam 12 dtk pertama **dikunci**. |
-| Ruang ramai | Kandidat dipilih dari orang **berwajah** terbaca (jarak dari wajah), bukan dari perkiraan jarak tubuh yang bisa keliru. |
-| Pengunjung baru menyentuh layar setelah pengguna lama hilang | Kunci lama **diganti** pengguna baru. Orang asing yang lewat saat perjalanan masih berjalan tidak menggantikan. |
-| Terkunci tetapi robot **tidak dipakai** 25 dtk | Kunci **dilepas otomatis**. |
-| Pengguna terkunci hilang dan robot tidak dipakai 8 dtk | Kunci dilepas lebih cepat. |
-| Perjalanan **pulang** ke lobi | Bukan "dipakai": tidak membuat kunci, kunci lama dilepas. |
-| Status "dipakai" tidak diketahui (robot lama/koneksi putus) | Tidak mengunci dan tidak melepas (gagal-aman). |
-| Mengantar, pengguna terkunci **hilang** >4 dtk (setelah 6 dtk sejak robot berjalan) | Robot **berhenti**, "Sepertinya Anda tertinggal…", banner di layar. Perjalanan tetap hidup. |
-| Pengguna kembali (wajah **terverifikasi** stabil 1,5 dtk, <3,5 m) | Perjalanan **dilanjutkan** ke tujuan yang sama. Kemiripan tubuh saja tidak cukup. |
-| Menunggu 20 dtk / 45 dtk | Pengingat sekali / menyerah, perjalanan diakhiri, robot pulang ke lobi. |
-| Tombol **Batalkan** saat berhenti | Perjalanan langsung dibatalkan. |
-| Kamera/laptop mati | Robot tetap berjalan seperti biasa; tidak berhenti karena kamera. |
-| Orang yang disapa **pergi** (tidak lagi di dekat robot) saat robot masih menyapa dan layar tidak disentuh | **Ucapan sapaan dihentikan** ±1 dtk setelah ia pergi (`PRESENCE_GREET_ABORT_S`), lalu layar kembali ke awal **3 dtk** kemudian (`PRESENCE_IDLE_UNUSED_S`). Dihitung dari "orang yang disapa pergi", bukan "bingkai kosong": orang lain yang lewat tidak menunda. Terukur: ucapan berhenti ±1,1 dtk, perintah kembali ke awal ±4,4 dtk setelah pergi (ditambah ±1 dtk pelacak menyadari orangnya pergi). |
-| Disapa, orang **masih berdiri** tetapi tidak menyentuh layar 10 dtk | Layar kembali ke awal. Kunjungan yang sama tidak membangunkan layar lagi. |
-| Sudah memakai layar lalu pergi | Layar kembali ke `idle` setelah 45 dtk tanpa orang dan tanpa sentuhan. |
+| Person **near (<1 m)**, facing camera continuously for ±2.5 s with readable face (**engaged**). Distant gaze does not greet. | Greets once per **visit** (`welcome`) if ≤1.2 m (engaged retained up to 2.0 m), switches screen to `home`. **Does not lock anyone.** |
+| Greeting while **busy** (guiding/returning) or screen not back at idle/home | **Deferred, not dropped**: waits up to 120 s. Dropped only if someone is actively using the screen (<30 s since last touch). |
+| Person leaves <8 s and returns | Same visit: does not greet again. |
+| Person leaves ≥8 s and re-approaches | **New visit**: greets again. |
+| Screen touched / destination selected / voice dialog (robot **in use**) | Locks the **nearest person** (<1.8 m, preferring those facing the camera) within the first 12 s. |
+| Crowded room | Selects from people with a readable **face** (face-based distance), not body-height estimate. |
+| New visitor touches screen after previous user left | Replaces the old lock. Passers-by during active guiding never replace it. |
+| Locked while **unused** for 25 s | Lock released automatically. |
+| Locked user disappears while unused for 8 s | Lock released sooner. |
+| **Returning** to lobby | Not considered "in use": creates no lock and releases any existing lock. |
+| "In use" state unknown (connection drop) | Neither locks nor releases (fail-safe). |
+| Guiding, locked user **missing** >4 s (after 6 s grace) | Robot **pauses**, speaks `"Sepertinya Anda tertinggal…"`, shows banner. Trip stays alive. |
+| User returns (face **verified** stably for 1.5 s, <3.5 m) | Trip **resumes** to the same destination. Body similarity alone is insufficient. |
+| Waiting 20 s / 45 s | One reminder / gives up, ends trip, returns to lobby. |
+| **Cancel** button while paused | Cancels the trip immediately. |
+| Camera/perception offline | Robot continues operating normally without pausing for the camera. |
+| Greeted person **leaves** during greeting without touching screen | **Greeting speech aborts** after ±1 s (`PRESENCE_GREET_ABORT_S`), screen returns to idle 3 s later (`PRESENCE_IDLE_UNUSED_S`). |
+| Greeted person stays but does not touch screen for 10 s | Screen returns to idle. Same visit does not re-wake the screen. |
+| Used screen then left | Screen returns to `idle` after 45 s with no person and no touch. |
 
-"Dipakai" = sentuhan layar <10 dtk, dialog suara, perjalanan non-pulang, atau dialog "sudah jelas?". Ucapan robot sendiri dan perjalanan pulang tidak dihitung.
-Pengaturan ada di `config.yaml` (laptop: `lock.*`, `zones.*`) dan `config.jetson.env` (robot: `PRESENCE_*`). Matikan fitur berhenti: `PRESENCE_HOLD=0`.
+"In use" = screen touch <10 s ago, active voice dialog, non-return trip, or follow-up prompt.
+Settings live in `config.yaml` (`lock.*`, `zones.*`) and `config.jetson.env` (`PRESENCE_*`). Disable holding with `PRESENCE_HOLD=0`.
 
-### Mengapa angka-angkanya begini (waktu berhenti saat pengguna hilang)
-Robot berjalan ±0,3 m/s. Dari saat pengguna hilang dari pandangan: pelacak melaporkan hilang ±0,25 dtk (koasting 3 frame), lalu menunggu `PRESENCE_HOLD_AFTER_S`=**2 dtk**, lalu membatalkan goal (±0,1–1 dtk). Total ±2,2–3,5 dtk ≈ 0,7–1 m jarak tempuh.
-- **Lebih kecil dari ~1,5 dtk** berisiko salah berhenti (tertutup orang lewat, kedipan deteksi, menoleh).
-- **Lebih besar dari ~3 dtk** robot sudah terlalu jauh dari pengguna.
-`PRESENCE_HOLD_GRACE_S`=4 dtk: beri waktu pengguna mulai mengikuti setelah robot berangkat. Pengikut dikenali pada 20 dtk pertama perjalanan.
-Verifikasi identitas wajah hanya dihitung dari frame berkualitas (yaw<=25, pitch<=20, kepala tidak terpotong tepi atas); orang sendirian di bingkai dengan track tepercaya butuh bukti 3x lebih banyak (menunduk ke tablet dari jarak <0,7 m pernah membuat kunci pengguna sendiri hilang).
+### Why These Timing Thresholds
+The robot moves at ±0.3 m/s. Once the user disappears: tracker coasts 3 frames (±0.25 s), waits `PRESENCE_HOLD_AFTER_S`=**2 s**, then cancels the goal (±0.1–1 s). Total ≈ 2.2–3.5 s (≈ 0.7–1 m traveled).
+- **Below ~1.5 s:** risks false stops (passers-by, brief detection flicker, turning head).
+- **Above ~3 s:** the robot drifts too far ahead of the user.
+`PRESENCE_HOLD_GRACE_S`=4 s lets the user start walking after departure.
+Face verification counts only high-quality frames (`yaw<=25`, `pitch<=20`, head uncropped).
 
-### Identitas pengikut: mengapa robot tidak boleh terus berjalan untuk orang yang salah
-Robot menganggap pengikut ADA hanya bila **terkunci DAN terverifikasi** (bukan sekadar `LOCKED`).
-- **Berdempetan dengan orang lain** (bounding box bersentuhan) mencabut verifikasi, karena ID tracker bisa tertukar saat orang saling menutupi (kasus teman yang "menggantikan"). Selama berdempetan bukti tidak dihitung; setelah berpisah identitas harus dibuktikan lagi: wajah cocok >= `lock.face_reverify` (0,50, lebih ketat dari pengunci awal 0,40) atau, pada track yang sama tanpa wajah, kemiripan tubuh+pakaian >= `lock.body_reverify` (0,85).
-- **Track yang tersambung lagi setelah hilang >= 4 frame** diperlakukan sama (`lock.gap_untrust_frames`). Track yang hilang disimpan hanya 15 frame (`tracker.max_age_frames`).
-- **Re-lock lewat wajah dengan skor 0,40-0,50** terkunci tetapi belum terverifikasi; **re-lock lewat tubuh** belum terverifikasi sampai wajah cocok terlihat.
-- Tidak terverifikasi >2 dtk saat mengantar -> robot berhenti (sama seperti pengikut hilang). Melanjutkan perjalanan butuh terverifikasi **dan** skor wajah >= `PRESENCE_RESUME_FACE_MIN` (0,48) bila wajah terlihat.
-- Model wajah: ArcFace ResNet50 (`models/w600k_r50.onnx`, ±7 ms/wajah di GPU laptop), lebih membedakan wajah mirip daripada MobileFaceNet sebelumnya.
-- **Data penyetelan:** layanan laptop mencatat `DATA wajah orang lain vs target: X` (skor tertinggi wajah orang LAIN terhadap pengguna). Bila X mendekati 0,4-0,5 untuk orang yang jelas berbeda, naikkan `face_accept`/`face_reverify`. Lihat: `robot kamera log | grep DATA`.
+### Follower Identity: Preventing Guiding the Wrong Person
+The robot treats the follower as PRESENT only when **locked AND verified**.
+- **Overlap with another person** (`IoU >= 0.15`, `lock.overlap_iou`) clears verification to guard against tracker ID swaps. Afterward, re-verification requires face >= `lock.face_reverify` (`0.50`) or same-track body+clothing >= `lock.body_reverify` (`0.85`).
+- **Re-connected tracks after >= 4 lost frames** (`lock.gap_untrust_frames`) require re-verification; lost tracks are kept for 15 frames (`tracker.max_age_frames`).
+- **Body re-locks** remain unverified until a matching face is seen.
+- Unverified >2 s while guiding pauses the robot. Resuming requires verified **and** face score >= `PRESENCE_RESUME_FACE_MIN` (`0.48`) when a face is visible.
+- Face model: ArcFace ResNet50 (`models/w600k_r50.onnx`, ±7 ms/face on laptop GPU), more discriminative than the earlier MobileFaceNet.
+- **Tuning log:** `DATA wajah orang lain vs target: X`. Inspect via `robot kamera log | grep DATA`.
 
-### Penjaga kemacetan
-- Layanan persepsi di laptop: bila satu putaran tak selesai dalam 25 dtk (GPU/inferensi menggantung) proses keluar dengan kode 77 dan systemd memulainya ulang (`service.watchdog_s`).
-- Pengalir video di robot: bila kamera terbuka tetapi tak ada frame 45 dtk, proses keluar dan systemd memulainya ulang (batas 4x/jam; jeda 30 dtk) agar USB tidak dibuka-tutup berulang. Berlaku setelah pengalir di-restart berikutnya.
-- Sinyal kembali-ke-awal dikunci 3 dtk; sapaan ditunda, bukan dibuang; hold berakhir paling lama 45 dtk.
-- Ambang wajah (ArcFace R50, dari data nyata: wajah orang lain vs pengguna 0,20-0,30; pengguna sendiri 0,55-1,0): `face_accept` 0,45, `face_mismatch` 0,35, `face_reverify` 0,50.
+### Watchdogs & Stability
+- Laptop perception watchdog: exits with code `77` if a loop stalls >25 s (`service.watchdog_s`), letting systemd restart it.
+- Robot video streamer: exits if no frame arrives within 45 s (max 4 restarts/hour, 30 s cooldown).
+- Return-to-idle cooldown: 3 s; deferred greetings wait instead of being dropped; hold timeout capped at 45 s.
+- Real-data ArcFace R50 thresholds (other people: 0.20–0.30; target user: 0.55–1.0): `face_accept` `0.45`, `face_mismatch` `0.35`, `face_reverify` `0.50`.
 
-### Mengenali pengguna di keramaian (lobi ramai)
-Pengguna = orang yang **memakai** robot saat kunci dibuat. Selama terkunci, tiap frame robot menilai SEMUA orang yang terlihat terhadap profil pengguna (wajah, tubuh OSNet, dan pakaian atasan + celana yang digabung jadi skor tubuh):
-- **Verifikasi memakai selisih (margin):** pengguna harus jelas lebih cocok daripada semua orang lain (wajah: selisih >= 0,10; tubuh+pakaian tanpa wajah: >= 0,15). Dua orang sama-sama cocok = tidak terverifikasi, robot menunggu.
-- **Berdempetan** = kotak bertumpuk IoU >= 0,15 (`lock.overlap_iou`); berdiri berdampingan tidak mencabut verifikasi.
-- **ID pelacak tertukar** (mis. dua orang bersilangan): bila identitas pengguna jelas terbukti pada track LAIN selama 8 frame (wajah >= 0,55 dan selisih >= 0,15, atau tubuh+pakaian >= 0,85 dan selisih >= 0,20), kunci **dipindah** ke track itu (`target_switched`).
-- **Pakaian membedakan** orang bertubuh mirip: pakaian yang jelas beda menekan skor tubuh (veto).
-- **Galeri identitas tidak boleh tercemar:** tampilan baru (mis. pengguna berbalik) hanya dipelajari bila pakaian konsisten (`lock.learn_cloth_min` 0,60). Dulu galeri bisa menyerap ciri orang lain yang memegang track (bug ditemukan lewat tes).
+### Crowded Lobby Robustness
+- **Margin-based verification:** user must clearly beat every other visible person (face margin >= `0.10`; body+clothing without face >= `0.15`). Ties stay unverified.
+- **ID-swap recovery:** if the user's identity is clearly verified on ANOTHER track for 8 frames (face >= `0.55` & margin >= `0.15`, or body+clothing >= `0.85` & margin >= `0.20`), the lock switches to that track (`target_switched`).
+- **Clothing veto** prevents matching similarly shaped people wearing different outfits.
+- **Gallery hygiene:** new body views are learned only when clothing remains consistent (`lock.learn_cloth_min` `0.60`).
 
-### Pelacak tidak menyerah saat robot masih menunggu pengguna
-Pelacak dulu menyerah 30 dtk setelah target hilang, padahal robot menunggu sampai 45 dtk (`PRESENCE_HOLD_MAX_S`). Akibatnya profil pengguna terhapus dan pengguna yang kembali (apalagi di antara banyak orang) tidak dikenali, robot tak bisa melanjutkan. Sekarang selama robot masih dipakai (mengantar) batasnya `lock.give_up_busy_s` = 120 dtk (harus lebih lama dari hold maksimum). Saat robot tidak dipakai berlaku batas lama (30 dtk) dan pelepasan 8 dtk.
+### Avoiding Premature Give-Up While Waiting
+Previously the tracker gave up after 30 s even though the robot waited up to 45 s (`PRESENCE_HOLD_MAX_S`), erasing the user profile prematurely. While busy (guiding), the limit is now `lock.give_up_busy_s` = `120 s`. When idle, the original 30 s limit and 8 s release still apply.

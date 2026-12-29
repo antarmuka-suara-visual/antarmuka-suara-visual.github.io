@@ -1,122 +1,91 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Antarmuka Suara dan Layar Sentuh Terintegrasi pada Robot Pemandu Dalam Ruangan</title>
-
-<style>
-:root{color-scheme:light dark;--bg:#fbfcfd;--fg:#17232e;--soft:#eaf0f4;--line:#c9d6de;--link:#00647a;--mark:#ffe58a}
-@media(prefers-color-scheme:dark){:root{--bg:#101a22;--fg:#e6eef3;--soft:#1a2832;--line:#344652;--link:#6fd0e6;--mark:#6b5700}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 "Segoe UI",system-ui,sans-serif}
-header,section,footer{max-width:820px;margin:auto;padding:28px 20px}
-header{text-align:center;padding-top:48px}
-h1{font-size:clamp(1.6rem,4.5vw,2.4rem);line-height:1.25;margin:.4em 0}
-h2{font-size:1.35rem;border-bottom:2px solid var(--line);padding-bottom:6px}
-a{color:var(--link)}
-mark{background:var(--mark);color:var(--fg)}
-nav a{display:inline-block;margin:4px;padding:8px 18px;border:1px solid var(--line);border-radius:6px;text-decoration:none}
-video,img{max-width:100%;width:100%;border-radius:8px;background:var(--soft)}
-ol.flow{list-style:none;padding:0;counter-reset:s}
-ol.flow li{counter-increment:s;background:var(--soft);padding:10px 16px;margin:6px 0;border-left:4px solid var(--link)}
-ol.flow li::before{content:counter(s) ". "}
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse}
-th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
-pre{background:var(--soft);padding:14px;overflow-x:auto;white-space:pre-wrap}
-video.tegak{width:auto;max-width:100%;max-height:80vh;display:block;margin:auto}
-h2{text-align:center;border:0;font-size:1.7rem}h2::after{content:"";display:block;width:70px;height:4px;background:#b3202c;margin:8px auto 0}
-header{border-top:4px solid #b3202c}
-nav a{background:#a61e26;color:#fff;border:0;border-radius:30px;padding:10px 26px;font-weight:600}
-.grid,.authors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px}
-.authors{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));text-align:center}
-.authors span{display:block;font-size:.9rem;opacity:.75}
-figure{margin:0}figure img{background:#fff}figcaption{text-align:center;font-size:.9rem}
-.shade{background:var(--soft);border-radius:8px}.c{text-align:center}
-header,section,footer{max-width:900px}
-.bar{display:flex;justify-content:center;align-items:center;gap:10px;padding:14px;border-bottom:3px solid #a61e26;font-weight:700}.bar img{width:auto;height:60px}
-header{position:relative;max-width:none;min-height:560px;border:0;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;overflow:hidden;background:#222}
-header video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;opacity:.35}
-header>div{position:relative;max-width:900px}header h1{text-shadow:0 2px 10px #000}header .k{color:#ffb3b3;font-weight:700;font-size:1.6rem}
-header a.w{background:#fff;color:#333}
-</style>
+<title>Integrated Voice and Touchscreen Interface for an Indoor Guide Robot</title>
+<meta name="description" content="A voice, touchscreen, and camera interface for selecting destinations and keeping track of the user on an indoor guide robot.">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,200;0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="static/style.css">
 </head>
 <body>
-<div class="bar"><img src="static/images/logo.png" alt="Logo Telkom University">Telkom University Surabaya</div>
-<header>
-  <video autoplay muted loop playsinline src="static/videos/teaser.mp4"></video>
-  <div>
-    <p class="k">Whisper · YOLO11n · Supertonic</p>
-    <h1>Antarmuka Suara dan Layar Sentuh Terintegrasi pada Robot Pemandu Dalam Ruangan</h1>
-    <p>Muhammad Rio Fernanda, Mohamad Yani, Moch. Iskandar Riansyah, Naoyuki Kubota, Fajar Hidayatullah, Bharata Kukuh Hariyanto</p>
-    <nav><a href="https://github.com/antarmuka-suara-visual/antarmuka-suara-visual.github.io">Code</a> <a href="#publication">BibTeX</a></nav>
+<section id="banner">
+  <div class="logos"><img src="static/images/logo.png" alt="Telkom University logo"><span>Telkom University Surabaya</span></div>
+  <video playsinline autoplay muted loop poster="static/images/thumbnail.jpg"><source src="static/videos/teaser.mp4" type="video/mp4"></video>
+  <div class="inner">
+    <h2 class="short"><span>Whisper &middot; YOLO11n &middot; Supertonic</span></h2>
+    <h2 class="long">Integrated Voice and Touchscreen Interface for an Indoor Guide Robot</h2>
+    <p class="byline"><span>Muhammad Rio Fernanda</span>, &nbsp;<span>Mohamad Yani</span>, &nbsp;<span>Moch. Iskandar Riansyah</span>, &nbsp;<span>Naoyuki Kubota</span>, &nbsp;<span>Fajar Hidayatullah</span>, &nbsp;<span>Bharata Kukuh Hariyanto</span></p>
+    <div class="button-row">
+      <span class="button off" title="Not yet available"><i class="fa-solid fa-file-pdf"></i> Paper (soon)</span>
+      <a class="button" href="https://github.com/antarmuka-suara-visual/antarmuka-suara-visual.github.io"><i class="fa-brands fa-github"></i> Code</a>
+      <a class="button" href="#publication"><i class="fa-solid fa-book"></i> BibTeX</a>
+    </div>
   </div>
-</header>
-
-<section id="video">
-  <p class="c">Antarmuka suara, layar sentuh, dan kamera untuk memilih tujuan serta mendampingi pengguna pada robot pemandu dalam ruangan.</p>
-  <video poster="static/images/thumbnail.jpg" controls playsinline preload="metadata" src="static/videos/demo.mp4"></video>
 </section>
 
-<section>
-  <p>Robot pemandu perlu menerima tujuan dengan cara yang mudah dan memastikan pengguna tetap mengikuti. Sistem ini menggabungkan perintah suara dan layar sentuh dengan kamera Brio. Whisper large-v3-turbo mengenali ucapan, qwen2.5:1.5b dan aturan menentukan maksud serta tujuan, Supertonic menyuarakan jawaban, dan YOLO11n mendeteksi orang. Pada uji suara satu penutur dalam mode simulasi, 39 dari 45 perintah benar (86,7%), WER 13,7%, dan median respons 0,9 detik.</p>
-</section>
+<div class="band"><div class="inner">
+  <div class="short-abstract">A voice, touchscreen, and camera interface for selecting destinations and accompanying users on an indoor guide robot.</div>
+  <div class="wide"><video playsinline controls preload="metadata" poster="static/images/thumbnail.jpg"><source src="static/videos/demo.mp4" type="video/mp4">Your browser cannot play this video.</video></div>
+</div></div>
 
-<section>
-  <h2>Technical Approach</h2>
-  <figure><img src="static/images/pipeline.png" alt="Diagram alur sistem"><figcaption>Alur sistem: suara dan layar sentuh menentukan tujuan, kamera menjaga pendampingan.</figcaption></figure>
-  <figure><img src="static/images/kamera.jpg" alt="Cuplikan kamera robot"><figcaption>Cuplikan kamera Brio pada robot nyata (wajah diburamkan).</figcaption></figure>
-  <figure><img src="static/images/perilaku.png" alt="Grafik perilaku menunggu"><figcaption>Perilaku menunggu pengguna pada satu perjalanan robot nyata.</figcaption></figure>
-</section>
+<div id="abstract" class="band grey"><div class="inner"><p class="wide">An indoor guide robot needs to accept destination requests effortlessly and verify that the user is still following. This system integrates voice commands and a touchscreen interface with a Logitech Brio camera. Whisper large-v3-turbo transcribes user speech, a combination of deterministic rules and qwen2.5:1.5b identifies intent and destination, Supertonic synthesizes spoken responses, and YOLO11n with face and body embeddings tracks and locks onto the user. In single-speaker voice trials run in simulation mode, 39 of 45 commands were handled correctly (86.7%), with a word error rate (WER) of 13.7% and a median response time of 0.9 s. No unintended navigation movements occurred. Because the trials use a single speaker and small sample sizes, differences across noise and distance conditions should be interpreted as indicative rather than statistically conclusive.</p></div></div>
 
-<section id="hasil">
-  <h2>Results</h2>
+<div id="approach" class="band"><div class="inner">
+  <div class="title"><h2>Technical Approach</h2></div>
+  <div class="figure"><a href="static/images/pipeline.png"><img src="static/images/pipeline.png" alt="System overview from microphone, touchscreen, and Brio camera to Nav2 navigation and spoken response"></a><div class="caption">System overview: voice commands (Whisper, rules + qwen2.5:1.5b) and touchscreen selections resolve to a registered destination sent to Nav2 navigation, while Supertonic delivers spoken replies. In parallel, the Brio camera feeds YOLO11n and face embeddings to lock onto the user and pause navigation when the user falls behind.</div></div>
+  <div class="figure"><a href="static/images/kamera.jpg"><img src="static/images/kamera.jpg" alt="Real-robot Brio camera frames showing departing, waiting, and reminding states"></a><div class="caption">Brio camera frames from a real robot run (faces blurred for privacy). Panels show the robot departing with the user locked, waiting while searching for the user, and issuing a reminder. Green bounding-box label &ldquo;MENATAP&rdquo; indicates the person is facing the camera.</div></div>
+  <div class="figure"><a href="static/images/perilaku.png"><img src="static/images/perilaku.png" alt="Timeline of robot waiting behavior during a real robot run"></a><div class="caption">Waiting behavior over time during a single real-robot guiding run, showing robot state (guiding, waiting, idle), detected person count, camera and LiDAR distances, robot speed, and key interaction events such as user locking, stopping, reminding, resuming, and polite obstacle alerts (&ldquo;excuse me&rdquo; / &ldquo;thank you&rdquo;).</div></div>
+</div></div>
+
+<div id="results" class="band grey"><div class="inner">
+  <div class="title"><h2>Results</h2></div>
   <div class="scroll"><table>
-    <tr><th>Derau</th><th>Perintah benar</th><th>WER</th><th>Median respons</th></tr>
-    <tr><td>48 dB(A)</td><td>14/15 (93,3%)</td><td>3,8%</td><td>0,8 s</td></tr>
-    <tr><td>56 dB(A)</td><td>13/15 (86,7%)</td><td>21,8%</td><td>0,85 s</td></tr>
-    <tr><td>67 dB(A)</td><td>12/15 (80,0%)</td><td>15,4%</td><td>1,0 s</td></tr>
-    <tr><td>Semua</td><td>39/45 (86,7%)</td><td>13,7%</td><td>0,9 s</td></tr>
+    <thead><tr><th>Noise level</th><th>Correct commands</th><th>WER</th><th>Median response</th></tr></thead>
+    <tbody>
+      <tr><td>48 dB(A)</td><td>14/15 (93.3%)</td><td>3.8%</td><td>0.80 s</td></tr>
+      <tr><td>56 dB(A)</td><td>13/15 (86.7%)</td><td>21.8%</td><td>0.85 s</td></tr>
+      <tr><td>67 dB(A)</td><td>12/15 (80.0%)</td><td>15.4%</td><td>1.00 s</td></tr>
+      <tr><td>Overall</td><td>39/45 (86.7%)</td><td>13.7%</td><td>0.90 s</td></tr>
+    </tbody>
   </table></div>
-  <p>Satu penutur, jarak 0,5 sampai 1,5 m, aplikasi mode simulasi, kamera mati. Tidak ada gerakan yang salah. Derau diukur dengan ponsel tak terkalibrasi, dan sampelnya kecil sehingga perbedaan antarkondisi belum dapat disimpulkan signifikan.</p>
-  <p>Sapaan kamera sesuai harapan pada 15 dari 18 percobaan (satu orang). Pada 1,5 m robot tidak menyapa karena berada di tepi batas jarak.</p>
-  <div class="grid"><figure><img src="static/images/derau.png" alt="Perintah benar dan WER per derau"><figcaption>Perintah benar dan WER per derau</figcaption></figure>
-<figure><img src="static/images/jarak.png" alt="Perintah benar dan WER per jarak"><figcaption>Perintah benar dan WER per jarak</figcaption></figure>
-<figure><img src="static/images/matriks.png" alt="Derau × jarak"><figcaption>Derau × jarak</figcaption></figure>
-<figure><img src="static/images/respons.png" alt="Waktu respons suara"><figcaption>Waktu respons suara</figcaption></figure>
-<figure><img src="static/images/sapaan.png" alt="Uji sapaan kamera"><figcaption>Uji sapaan kamera</figcaption></figure>
-</div>
-</section>
+  <p class="results-note">Single speaker, distances from 0.5 to 1.5 m, application running in simulation mode with the camera disabled. No unintended movements occurred. Noise levels were measured with an uncalibrated smartphone, and the sample size is small, so differences between conditions cannot yet be claimed as statistically significant.</p>
+  <p class="results-note">Camera greetings behaved as expected in 15 of 18 trials (one person). At 1.5 m, the robot did not trigger a greeting because the user stood right at the edge of the distance threshold.</p>
+  <div class="result-grid">
+    <div class="figure"><a href="static/images/derau.png"><img src="static/images/derau.png" alt="Correct commands and WER by noise level"></a><div class="caption">Correct commands and WER by noise level</div></div>
+    <div class="figure"><a href="static/images/jarak.png"><img src="static/images/jarak.png" alt="Correct commands and WER by user distance"></a><div class="caption">Correct commands and WER by user distance</div></div>
+    <div class="figure"><a href="static/images/matriks.png"><img src="static/images/matriks.png" alt="Correct commands heatmap by noise and distance"></a><div class="caption">Correct commands: noise &times; distance</div></div>
+    <div class="figure"><a href="static/images/respons.png"><img src="static/images/respons.png" alt="Time to first spoken response by noise level"></a><div class="caption">Time to first spoken response</div></div>
+    <div class="figure"><a href="static/images/sapaan.png"><img src="static/images/sapaan.png" alt="Camera greeting trials by distance"></a><div class="caption">Camera greeting trials</div></div>
+  </div>
+</div></div>
 
-<section>
-  <h2>Code</h2>
-  <ul>
-    <li><code>2_kode_robot_ui_suara</code>: antarmuka, mikrofon, perintah suara, jembatan navigasi</li>
-    <li><code>3_kode_kamera_yolo</code>: deteksi orang, wajah, dan kunci pengguna</li>
-    <li><code>4_kode_layanan_suara_jetson2</code>: layanan Whisper dan Supertonic</li>
+<div id="code" class="band"><div class="inner"><div class="title"><h2>Code</h2></div>
+  <p>This repository releases the voice, touchscreen, and camera perception modules of the Tela indoor guide robot. The DBL-GNG navigation planner and pretrained model weights are not included.</p>
+  <ul class="code-list">
+    <li><code>2_kode_robot_ui_suara</code>: touchscreen interface, microphone capture, voice command handling, and navigation bridge (Jetson 1)</li>
+    <li><code>3_kode_kamera_yolo</code>: person detection, face and body embeddings, and user-lock state machine (Jetson 2)</li>
+    <li><code>4_kode_layanan_suara_jetson2</code>: remote Whisper speech-to-text and Supertonic text-to-speech service (Jetson 2)</li>
+    <li><code>data</code>: evaluation results, test protocols, and analysis scripts</li>
   </ul>
-  <p>Planner navigasi DBL-GNG dan bobot model tidak disertakan.</p>
   <p>Repository: <a href="https://github.com/antarmuka-suara-visual/antarmuka-suara-visual.github.io">github.com/antarmuka-suara-visual/antarmuka-suara-visual.github.io</a></p>
-</section>
+</div></div>
 
-<section id="publication" class="shade">
-  <h2>Publications</h2>
-  <p class="c">If you find our work useful, please consider citing:</p>
-  <p>Muhammad Rio Fernanda, Mohamad Yani, Moch. Iskandar Riansyah, Naoyuki Kubota, Fajar Hidayatullah, and Bharata Kukuh Hariyanto<br>Antarmuka Suara dan Layar Sentuh Terintegrasi pada Robot Pemandu Dalam Ruangan<br><em>Tugas Akhir</em>, 2026.<br>(<a href="#bibtex">BibTeX</a>)</p>
-  <pre id="bibtex">@unpublished{fernanda2026antarmuka,
-  title  = {Antarmuka Suara dan Layar Sentuh Terintegrasi pada Robot Pemandu Dalam Ruangan},
-  author = {Muhammad Rio Fernanda and Mohamad Yani and Moch. Iskandar Riansyah and Naoyuki Kubota and Fajar Hidayatullah and Bharata Kukuh Hariyanto},
+<div id="publication" class="band grey"><div class="inner"><div class="title"><h2>Publications</h2></div>
+  <p>If you find our work useful, please consider citing our work:</p>
+  <div class="cite wide"><p>Muhammad Rio Fernanda, Mohamad Yani, Moch. Iskandar Riansyah, Naoyuki Kubota, Fajar Hidayatullah, and Bharata Kukuh Hariyanto<br>Integrated Voice and Touchscreen Interface for an Indoor Guide Robot<br><em>Final Project (Undergraduate Thesis)</em>, 2026.<br>
+    (<a href="#publication" onclick="var b=document.getElementById('bib');b.hidden=!b.hidden;return false">BibTeX</a>)</p>
+    <pre id="bib" hidden>@unpublished{fernanda2026interface,
+  title  = {Integrated Voice and Touchscreen Interface for an Indoor Guide Robot},
+  author = {Fernanda, Muhammad Rio and Yani, Mohamad and Riansyah, Moch. Iskandar and Kubota, Naoyuki and Hidayatullah, Fajar and Hariyanto, Bharata Kukuh},
   year   = {2026},
-  note   = {Tugas Akhir}
-}</pre>
-</section>
+  note   = {Final Project (Undergraduate Thesis), Telkom University Surabaya}
+}</pre></div>
+</div></div>
 
-<section>
-  <h2>Authors</h2>
-  <div class="authors"><div><b>Muhammad Rio Fernanda</b><span>Telkom University</span></div><div><b>Mohamad Yani</b><span>Telkom University</span></div><div><b>Moch. Iskandar Riansyah</b><span>Telkom University</span></div><div><b>Naoyuki Kubota</b><span>Tokyo Metropolitan University</span></div><div><b>Fajar Hidayatullah</b><span>Telkom University</span></div><div><b>Bharata Kukuh Hariyanto</b><span>Telkom University</span></div></div>
-</section>
+<div id="authors" class="band"><div class="inner"><div class="title"><h2>Authors</h2></div><div class="author"><h3>Muhammad Rio Fernanda</h3><p>Telkom University</p></div><div class="author"><h3>Mohamad Yani</h3><p>Telkom University</p></div><div class="author"><h3>Moch. Iskandar Riansyah</h3><p>Telkom University</p></div><div class="author"><h3>Naoyuki Kubota</h3><p>Tokyo Metropolitan University</p></div><div class="author"><h3>Fajar Hidayatullah</h3><p>Telkom University</p></div><div class="author"><h3>Bharata Kukuh Hariyanto</h3><p>Telkom University</p></div></div></div>
 
-<footer class="c">© The authors, 2026.</footer>
+<footer><p>&copy; The authors, 2026. All rights reserved.</p></footer>
 </body>
 </html>

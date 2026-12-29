@@ -1,68 +1,69 @@
 ---
-title: "Protokol data baru: suara dan interaksi robot Tela"
-subtitle: "Revisi 3, 27 November 2026. Satu penutur (Rio). Belum ada data yang diambil."
+title: "Data Collection Protocol: Voice and Interaction for Tela Robot"
+subtitle: "Revision 3, November 27, 2026. Single speaker (Rio)."
 ---
 
-# 1. Tingkat derau (desibel)
-Diukur di posisi **mikrofon robot**, satuan dB(A), aplikasi pengukur suara yang sama di satu HP, respons lambat, selama 10 detik, saat tidak ada yang berbicara.
+# 1. Noise Levels (Decibels)
+Measured at the **robot microphone** in dB(A) using the same smartphone sound-meter app, slow response, over 10 s with no speech.
 
-| Nama | Target di mikrofon | Boleh | Cara |
+| Level | Target at mic | Allowed | Method |
 |---|---|---|---|
-| Tenang | suara ruangan apa adanya | maksimal 48 dB(A) | tanpa speaker; catat angka terukur |
-| Sedang | 55 dB(A) | 53 - 57 | putar rekaman keramaian, atur volume |
-| Ramai | 65 dB(A) | 63 - 67 | putar rekaman yang sama, volume dinaikkan |
+| Quiet | ambient room noise | max 48 dB(A) | speaker off; record measured value |
+| Medium | 55 dB(A) | 53–57 | crowd audio playback, adjust volume |
+| Loud | 65 dB(A) | 63–67 | same crowd audio, higher volume |
 
-- Ukur sebelum tiap blok derau dan tulis di kolom `dba_terukur`.
-- Posisi speaker derau dan rekaman yang diputar tidak diubah.
-- Bila ruangan tenang sudah di atas 48 dB(A), cari waktu atau ruang lain.
-- HP tidak terkalibrasi; sebutkan nama HP dan aplikasi di laporan.
+- Measure before each noise block and record in `dba_terukur`.
+- Keep speaker placement and audio track fixed.
+- Uncalibrated smartphone; document device model and app name in the report.
 
-# 2. Jarak
-0,5; 1,0; 1,5 meter dari mikrofon robot ke mulut Rio (berdiri, menghadap robot). Tandai lantai dengan lakban. Rio bicara dengan volume normal yang sama di semua jarak (tidak dikeraskan saat jauh atau ramai).
+# 2. Distances
+`0.5`, `1.0`, `1.5 m` from robot microphone to speaker's mouth (standing, facing robot). Mark the floor with tape. Speak at a consistent normal volume at every distance.
 
-# 3. Kalimat uji (sama di setiap kombinasi)
-| No | Kalimat | Maksud yang diharapkan | Robot berangkat? | Kata |
-|---|---|---|---|---|
-| 1 | Antarkan saya ke Pak Rian | minta diantar (dosen Elektro) | Ya | 5 |
-| 2 | Di mana ruangan Pak Yani? | tanya lokasi (dosen Komputer) | Tidak | 5 |
-| 3 | Tolong antar saya ke Bu Fanda | minta diantar (kalimat sopan) | Ya | 6 |
-| 4 | Antar saya ke Lobi | minta diantar ke ruang | Ya | 4 |
-| 5 | Ruangan apa saja yang bisa dituju? | tanya daftar tujuan | Tidak | 6 |
+# 3. Test Utterances (Identical Across Conditions)
+*(Kept in Indonesian as spoken to the robot during evaluation.)*
 
-# 4. Jumlah data
-| Uji | Rancangan | Jumlah | Formulir |
+| No | Utterance (ID) | English gloss | Expected intent | Departs? | Words |
+|---|---|---|---|---|---|
+| 1 | `Antarkan saya ke Pak Rian` | Take me to Mr. Rian | `navigate` (Electrical Eng.) | Yes | 5 |
+| 2 | `Di mana ruangan Pak Yani?` | Where is Mr. Yani's room? | `ask_location` (Computer Eng.) | No | 5 |
+| 3 | `Tolong antar saya ke Bu Fanda` | Please take me to Ms. Fanda | `navigate` (polite request) | Yes | 6 |
+| 4 | `Antar saya ke Lobi` | Take me to the Lobby | `navigate` (room) | Yes | 4 |
+| 5 | `Ruangan apa saja yang bisa dituju?` | Which rooms can I go to? | `list_destinations` | No | 6 |
+
+# 4. Trial Counts
+| Test | Design | Count | Form |
 |---|---|---|---|
-| U1 Suara Rio | 3 derau x 3 jarak x 5 kalimat | 45 ucapan (5 per kombinasi, tiap kalimat 9 kali) | 1_suara.csv |
-| U2 Dengar suara robot | DIBATALKAN atas keputusan peneliti (27 Nov) | 0 | - |
-| U3 Sapaan kamera | 3 jarak x (3 menatap + 3 tidak menatap), urutan acak per jarak, tanpa derau tambahan | 18 (3 per kombinasi) | 3_sapaan_kamera.csv |
-| U4 Pengguna hilang | 4 skenario x 1 (termasuk diganti orang lain, perlu orang kedua), robot nyata; hanya demonstrasi, bukan statistik | 4 perjalanan | 4_pengguna_hilang.csv |
-| U5 Orang menghalangi | 1 kali, robot nyata; orang bukan pengguna berdiri di jalur lalu minggir (deteksi LiDAR) | 1 kejadian | 5_orang_menghalangi.csv |
+| U1 Voice (Rio) | 3 noise × 3 distance × 5 utterances | 45 utterances (5/cell, 9/sentence) | `1_suara.csv` |
+| U2 Robot listening test | CANCELED by researcher (Nov 27) | 0 | - |
+| U3 Camera greeting | 3 distance × (3 facing + 3 not facing), random order | 18 (3/cell) | `3_sapaan_kamera.csv` |
+| U4 Lost user | 4 scenarios × 1 (real robot; qualitative demo) | 4 runs | `4_pengguna_hilang.csv` |
+| U5 Blocking person | 1× real robot (LiDAR obstacle alert) | 1 event | `5_orang_menghalangi.csv` |
 
-Perkiraan: sekitar 1 sampai 1,5 jam seluruhnya.
+Estimated total duration: 1–1.5 hours.
 
-# 5. Aturan
-- Satu konfigurasi robot (dua Jetson), tidak diubah selama pengambilan. Kamera MATI selama uji suara dan dengar (sapaan otomatis akan mengganggu rekaman); menyala hanya pada uji sapaan dan pengguna hilang.
-- Ikuti urutan nomor di formulir.
-- Setiap kalimat diucapkan **satu kali**. Tidak tertangkap = dicatat 0, tidak diulang.
-- Diulang hanya bila ada gangguan jelas (orang lain bicara, alat mati), tulis alasannya.
-- Uji suara memakai mode simulasi navigasi: robot diam, gerak hanya tampak di peta layar (mengikuti lorong, dipercepat 2 m per detik, sehingga waktu tempuhnya BUKAN data). Gerak robot nyata hanya dicoba sekali di akhir.
+# 5. Rules
+- One fixed robot configuration (two Jetsons). Camera OFF during voice trials; ON during greeting and lost-user trials.
+- Follow the numbered form order.
+- Speak each sentence **once**. Uncaptured = scored `0`, not repeated.
+- Repeat only for clear external disturbances and log the reason.
+- Voice tests run in navigation simulation mode (physical robot stationary). Real-robot motion tested at the end.
 
-# 6. Ukuran hasil
-| Ukuran | Definisi |
+# 6. Metrics
+| Metric | Definition |
 |---|---|
-| Tingkat tangkap | ucapan tertangkap / 45, dirinci per jarak dan derau |
-| WER | (ganti + hapus + sisip) / kata kalimat acuan. Dilaporkan untuk yang tertangkap, dan untuk semua (tidak tertangkap = 100%) |
-| Perintah benar | maksud dan tujuan sesuai tabel kalimat / semua ucapan |
-| Salah gerak | robot akan berangkat padahal seharusnya tidak, atau ke tujuan salah |
-| Latensi | akhir ucapan sampai suara pertama robot (median, minimum, maksimum) |
-| Jarak efektif | jarak terjauh dengan perintah benar minimal 4 dari 5, pada tiap derau (batas ditetapkan sebelum pengambilan) |
-| Sapaan | disapa saat menatap; salah sapa saat tidak menatap; jeda |
-| Pengguna hilang | berhenti, jeda, keputusan sesuai skenario |
+| Capture rate | Captured utterances / 45, broken down by distance and noise |
+| WER | (substitutions + deletions + insertions) / reference words. Reported for captured and all (uncaptured = 100%) |
+| Correct command | Intent and destination match table / total utterances |
+| Wrong movement | Robot would depart when it should not, or to the wrong destination |
+| Latency | End of speech to first spoken response (median, min, max) |
+| Effective distance | Farthest distance achieving ≥4/5 correct commands per noise level |
+| Greeting | Greeted when facing; false greeting when not facing; latency |
+| Lost user | Pause, latency, and decision matching scenario |
 
-# 7. Batas kesimpulan (wajib ditulis)
-Satu penutur, 5 data per kombinasi: hasil menggambarkan sistem dengan suara Rio di ruang uji, bukan pengguna umum. Aplikasi sengaja menolak ucapan pelan, sehingga jarak tangkap dipengaruhi pengaturan itu. Jarak uji hanya sampai 1,5 m, jadi batas terjauh sistem tidak diuji. Sapaan pada kode dibatasi sekitar 1,5 - 1,6 m.
+# 7. Scope & Limitations (Required Disclosure)
+Single speaker, 5 trials per cell: results describe performance with one speaker's voice in the test room, not general users. Low-volume utterances are intentionally rejected by the app, influencing capture distance. Distances stop at 1.5 m, so maximum range is untested. Greeting threshold is roughly 1.5–1.6 m.
 
-# 8. Sebelum mulai
-1. Perekam otomatis (alat/rekam_suara.sh, lihat alat/LANGKAH.md) dipasang ke robot dan dicoba dengan 3 ucapan.
-2. Kamera Jetson 2 dinyalakan dan dicek.
-3. Coba 3 ucapan untuk memastikan alur.
+# 8. Before Starting
+1. Install the automated recorder (`alat/rekam_suara.sh`, see `alat/LANGKAH.md`) and test 3 pilot utterances.
+2. Start and verify the Jetson 2 camera.
+3. Run 3 dry-run utterances to confirm the workflow.

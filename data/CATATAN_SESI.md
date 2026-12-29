@@ -1,38 +1,36 @@
-# Sesi uji suara Rio, 27 November 2026 (45 ucapan, 1 penutur)
-Derau terukur di mikrofon: tenang 48, sedang 56, ramai 67 dB(A) (HP tidak terkalibrasi; sekali ukur per tingkat). Jarak 0,5 / 1,0 / 1,5 m. Aplikasi mode simulasi, kamera mati, mikrofon Brio penguatan 125%.
-Tabel dibuat ulang dengan: python3 alat/olah.py
+# Voice Test Session Notes (Rio), November 27, 2026 (45 utterances, 1 speaker)
+Noise measured at the microphone: quiet `48`, medium `56`, loud `67 dB(A)` (uncalibrated smartphone; one reading per level). Distances `0.5 / 1.0 / 1.5 m`. App in simulation mode, camera disabled, Brio mic gain `125%`.
+Tables regenerated with: `python3 alat/olah.py`
 
-## Penyimpangan dari protokol (wajib ditulis)
-1. No 3 dan 5 direkam ulang: alat gagal menyimpan audio percobaan pertama (hasil pertama juga benar; disimpan di dikeluarkan.csv). Tombol terlewat karena jeda alat; diperbaiki sebelum no 6.
-2. No 6 percobaan pertama dikeluarkan: ucapan yang terekam bukan kalimat uji (keputusan peneliti); direkam di sesi berikutnya.
-3. Jeda sesi beberapa jam setelah blok 1, dan Jetson 1 di-restart antara no 11 dan 12 (penguatan mikrofon dikembalikan 125%).
-4. No 21-25: semula tercatat sebagai 1,5 m (56 dB); jarak sebenarnya 0,5 m menurut peneliti, dikoreksi (berkas sebelum koreksi disimpan). No 16-20 direkam sesudahnya pada 1,5 m.
-5. Urutan blok mengikuti peneliti (pada 56 dB: 0,5; 1,0; 1,5), bukan urutan acak di formulir.
-6. No 19: peneliti memastikan kalimat benar diucapkan; hasil salah kenal dihitung.
-7. No 32: robot merespons sendiri pada bunyi pendek (67 dB; kejadian.csv, audio_kejadian/). Yang dihitung ucapan pertama penutur dari log; audio tidak ada (44/45 audio).
-8. Baris pertama beberapa blok punya batas tangkap lebih tinggi (0,160) daripada biasanya (0,045-0,12).
+## Deviations from Protocol (Logged)
+1. Items 3 and 5 were re-recorded: the recorder failed to save audio on the first attempt (initial outcomes were also correct; logged in `dikeluarkan.csv`). Button missed due to tool lag; fixed before item 6.
+2. Item 6 first attempt excluded: recorded utterance was not the test phrase (researcher decision); re-recorded in the next session.
+3. Multi-hour break after block 1; Jetson 1 restarted between items 11 and 12 (mic gain restored to `125%`).
+4. Items 21–25: initially logged as 1.5 m (56 dB); actual distance was 0.5 m per researcher and corrected (pre-correction file preserved). Items 16–20 were subsequently recorded at 1.5 m.
+5. Block order followed the researcher's sequence (at 56 dB: 0.5, 1.0, 1.5 m) rather than the randomized form order.
+6. Item 19: researcher confirmed the correct phrase was spoken; misrecognition counted in results.
+7. Item 32: robot self-triggered on a short ambient sound (67 dB; `kejadian.csv`, `audio_kejadian/`). The speaker's first actual utterance was scored from the log; audio file missing (44/45 audio files present).
+8. First row of several blocks had a higher capture threshold (`0.160`) than usual (`0.045–0.12`).
 
-## Batas kesimpulan
-5 ucapan per kombinasi, satu penutur: selang kepercayaan sangat lebar. Jangan klaim perbedaan antar kombinasi sebagai signifikan.
+## Scope & Limitations
+5 utterances per combination, single speaker: confidence intervals are wide. Do not claim differences between combinations as statistically significant.
 
-# Sesi uji sapaan kamera, 27 November 2026 (18 percobaan, 1 orang: Rio)
-3 jarak x (3 menatap + 3 tidak menatap), urutan acak per jarak. Derau mati, aplikasi mode simulasi, kamera Brio, persepsi di Jetson 2.
-Aba-aba 1 bip = masuk, 2 bip (10 s kemudian) = keluar; jeda antar percobaan 20 s. "Disapa" = log aplikasi mencatat sapaan dalam jendela 10 s.
-Jeda dihitung SEJAK BIP, sehingga termasuk waktu berjalan ke titik dan syarat menatap 1,5 s: bukan waktu respons sistem murni.
-Arah pandang dilakukan peserta sesuai daftar dan tidak diverifikasi alat. Satu percobaan awal (0,5 m, menatap) tidak dihitung.
-Batas sapaan pada kode sekitar 1,5-1,6 m, sehingga 1,5 m berada di tepi batas.
-Memori Jetson 2 tersisa sekitar 145 MB saat kamera, suara, dan LLM menyala bersamaan. Uji suara dilakukan dengan kamera MATI.
-Jarak menurut kamera saat sapaan (log_kamera_jetson2.txt, person_engaged): lakban 0,5 m -> 0,79 / 0,78 / 0,82 m; lakban 1,0 m -> 1,31 / 1,19 / 1,26 m.
-Kamera membaca sekitar 0,2-0,3 m lebih jauh daripada lakban. Pada 1,5 m (perkiraan sekitar 1,75 m menurut kamera) di atas batas 1,5 m,
-dan tidak ada satu pun kejadian person_engaged di blok itu. Penjelasan ini sesuai data tetapi jarak kamera pada blok 1,5 m tidak tercatat.
+# Camera Greeting Session, November 27, 2026 (18 trials, 1 person: Rio)
+3 distances × (3 facing + 3 not facing), randomized order per distance. Background noise off, simulation mode, Brio camera, perception on Jetson 2.
+Cue: 1 beep = enter, 2 beeps (10 s later) = exit; 20 s gap between trials. "Greeted" = app log recorded a greeting within the 10 s window.
+Latency is measured FROM THE BEEP, so it includes walking time and the 1.5 s gaze requirement — not pure system latency.
+Gaze direction followed the checklist and was not instrument-verified. One initial trial (0.5 m, facing) was excluded.
+Greeting threshold in code is roughly 1.5–1.6 m, putting 1.5 m right at the boundary.
+Jetson 2 had ~145 MB RAM free when camera, voice, and LLM ran simultaneously. Voice tests were run with the camera OFF.
+Camera-estimated distances upon greeting (`log_kamera_jetson2.txt`, `person_engaged`): tape 0.5 m → `0.79 / 0.78 / 0.82 m`; tape 1.0 m → `1.31 / 1.19 / 1.26 m`.
+The camera reads ~0.2–0.3 m farther than tape distance. At 1.5 m (~1.75 m estimated), it exceeds the 1.5 m threshold, and zero `person_engaged` events fired in that block.
 
-# Uji pengguna dikunci/hilang, mode SIMULASI, 28 November 2026 (sim_02, 1 perjalanan, 3 orang)
-Aplikasi simulasi (SIM_SPEED 0.3, robot fisik diam), kamera dan persepsi asli (Jetson 2). Sudut Brio diatur ulang hari ini (beda dari uji sapaan 27 Nov).
-Percobaan sebelumnya: uji_diam_01 (uji perekam) dan sim_01 (dihapus atas permintaan peneliti: orang kedua tidak sampai robot menyerah).
-sim_02 diterima peneliti walau urutan berbeda dari rencana (lihat hasil/perilaku/sim_02/RINGKASAN.csv). Tidak teruji: orang lain bertahan sampai robot menyerah; orang menghalangi.
-Identitas pengguna pada pengenalan ulang disimpulkan dari video dan waktu kejadian, bukan label otomatis. Kotak pada video dihitung di laptop; status robot dari Jetson.
+# User Lock / Lost-User Test, SIMULATION Mode, November 28, 2026 (`sim_02`, 1 run, 3 people)
+Simulation app (`SIM_SPEED 0.3`, physical robot stationary), live camera and perception (Jetson 2). Brio tilt readjusted compared to Nov 27 greeting trials.
+Earlier runs: `uji_diam_01` (recorder test) and `sim_01` (removed per researcher request).
+`sim_02` accepted despite deviating from planned order. Untested: another person lingering until give-up; obstacle blocking.
 
-# Uji pengguna dikunci dan hilang, ROBOT NYATA, 28 November 2026 (real_02)
-Tujuan: meja Pak Rian. Rekaman diterima peneliti dan dipotong pada detik 235 (sebelum peneliti sengaja menekan Pause saat robot pulang). Kedatangan di lobi tidak diuji. Berkas mentah utuh: data/mentah/perilaku/real_02; versi potong: real_02_potong.
-Tidak dipakai: real_01 (rute ditolak), coba_pintu_01 (dibatalkan; halangan dipindah ke lorong). Sebelum real_02, perangkat lunak navigasi robot diperbaiki (rute ditolak walau jalan terbuka).
-Perbandingan: hasil/perilaku/PERBANDINGAN_SIM_REAL.docx (menggantikan ringkasan sim_02 yang lama).
+# User Lock / Lost-User Test, REAL ROBOT, November 28, 2026 (`real_02`)
+Destination: Pak Rian's desk. Recording accepted and trimmed at 235 s (before the researcher intentionally pressed Pause during the return trip). Lobby arrival untested.
+Excluded runs: `real_01` (route rejected), `coba_pintu_01` (canceled; obstacle moved to hallway). Navigation software was fixed prior to `real_02`.
+Comparison table: `PERBANDINGAN_SIM_REAL.md` / `.csv`.

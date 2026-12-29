@@ -1,21 +1,20 @@
-# Uji pengguna dikunci dan hilang: simulasi dan robot nyata
+# User Lock and Lost-User Trials: Simulation vs. Real Robot
 
-28 November 2026. Satu perjalanan simulasi (sim_02) dan satu perjalanan robot nyata (real_02).
+November 28, 2026. One simulation run (`sim_02`) and one real-robot run (`real_02`).
 
-| No | Tahap | Harapan | Simulasi | Robot nyata |
+| No | Stage | Expected | Simulation | Real robot |
 |---|---|---|---|---|
-| 1 | Pengguna dikunci, robot berangkat | dikunci lalu berangkat | sesuai (13:14:41) | sesuai (13:52:03) |
-| 2 | Orang menghalangi di lorong | berhenti, bilang permisi, lalu terima kasih | tidak diuji (mode simulasi) | sesuai: berhenti, permisi; terima kasih 2,5 s kemudian (orang terdeteksi LiDAR 0,68 m) (13:52:10) |
-| 3 | Pengguna pergi | robot berhenti menunggu | sesuai: 2,0 s sejak tak terlihat (13:14:50) | sesuai: 2,0 s sejak tak terlihat (13:52:36) |
-| 4 | Dua orang lain, pengguna belum ada | tidak diterima, robot tetap berhenti | sesuai: sekitar 8 s (sekitar 13:15:07) | sesuai: sekitar 12 s (sekitar 13:52:46) |
-| 5 | Pengguna bergabung (3 orang) | pengguna dikenali, lanjut | sesuai: wajah 0,84 (13:15:16) | sesuai: wajah 0,84 (13:52:59) |
-| 6 | Pengguna pergi, orang lain di depan kamera | tidak diterima | sesuai: 1 orang, sekitar 6 s (13:15:35) | sesuai: 2 orang, lalu 1 orang lain sampai robot menyerah (13:53:15) |
-| 7 | Pengguna tidak kembali | mengingatkan, menyerah, mulai pulang | sesuai: ingatkan 15,1 s; menyerah 45,0 s; mulai pulang (13:16:38) | sesuai: ingatkan 15,4 s; menyerah 45,4 s; mulai pulang (13:54:01) |
-| + | Tambahan: pengguna sempat tak terlihat lalu kembali | berhenti, lalu lanjut | sesuai: wajah 0,76 (13:15:42) | sesuai: wajah 0,65 (13:52:14 / 13:52:23) |
+| 1 | User locked, robot departs | lock then depart | pass (13:14:41) | pass (13:52:03) |
+| 2 | Person blocks hallway | stop, say excuse me, then thank you | not tested (sim mode) | pass: stopped, "excuse me"; "thank you" 2.5 s later (LiDAR 0.68 m) (13:52:10) |
+| 3 | User leaves | robot pauses to wait | pass: 2.0 s after disappearance (13:14:50) | pass: 2.0 s after disappearance (13:52:36) |
+| 4 | Two other people, user absent | rejected, robot keeps waiting | pass: ~8 s (around 13:15:07) | pass: ~12 s (around 13:52:46) |
+| 5 | User rejoins (3 people total) | user recognized, resumes | pass: face 0.84 (13:15:16) | pass: face 0.84 (13:52:59) |
+| 6 | User leaves, others in view | rejected | pass: 1 person, ~6 s (13:15:35) | pass: 2 people, then 1 other until give-up (13:53:15) |
+| 7 | User does not return | remind, give up, return home | pass: remind 15.1 s; give up 45.0 s; return (13:16:38) | pass: remind 15.4 s; give up 45.4 s; return (13:54:01) |
+| + | Extra: user briefly occluded then returns | pause, then resume | pass: face 0.76 (13:15:42) | pass: face 0.65 (13:52:14 / 13:52:23) |
 
-Keterangan:
-
-- Mode simulasi: robot fisik diam; kamera dan pengenalan orang asli.
-- Kedatangan kembali di lobi tidak diuji. Pada sesi nyata peneliti menghentikan perjalanan pulang secara sengaja; rekaman dipotong sebelum penghentian.
-- Identitas orang pada video dicocokkan dari cuplikan; skor wajah dari catatan kamera robot.
-- Tiap tahap dijalankan satu kali pada tiap mode: contoh perilaku, bukan tingkat keberhasilan.
+Notes:
+- Simulation mode: physical robot stayed stationary; camera and person perception were live.
+- Arrival back at the lobby was not tested. In the real run, the researcher paused the return trip manually; the recording was trimmed prior to that pause.
+- Person identities on video were matched from frame snapshots; face scores come from robot camera logs.
+- Each stage ran once per mode: illustrative behavior examples, not statistical success rates.

@@ -1,32 +1,31 @@
-# Langkah pengambilan data (urut)
+# Data Collection Steps (Ordered)
 
-## Sebelum sesi
-- [ ] Jetson 1 dan Jetson 2 menyala, kabel LAN antar-Jetson terpasang, laptop satu WiFi. Cek: `robot ip`, `robot status`.
-- [ ] Lakban lantai 0,5; 1,0; 1,5 m dari mikrofon robot.
-- [ ] Speaker derau di posisi tetap, rekaman keramaian siap. HP pengukur dB siap.
-- [ ] Formulir persetujuan Rio.
+## Before the Session
+- [ ] Jetson 1 and Jetson 2 powered on, inter-Jetson LAN cable connected, laptop on same Wi-Fi. Check: `robot ip`, `robot status`.
+- [ ] Floor tape marked at `0.5`, `1.0`, and `1.5 m` from the robot microphone.
+- [ ] Noise speaker at a fixed position, crowd audio ready. Smartphone dB meter ready.
+- [ ] Participant consent form signed.
 
-## Sesi suara (45 ucapan, sekitar 30 menit)
-1. `cd ~/data_real_rio/data_baru_fix` lalu `alat/rekam_suara.sh siap` (harus muncul "mode SIMULASI").
-2. Percobaan 3 ucapan dulu; setelah lancar hapus hasilnya di robot: `ssh ros@$(cat ~/.cache/robot_ctl_ip) rm -r uji_rio/hasil`.
+## Voice Session (45 utterances, ~30 minutes)
+1. `cd ~/data_real_rio/data_baru_fix` then `alat/rekam_suara.sh siap` (must show "SIMULATION mode").
+2. Run 3 pilot utterances first; once smooth, delete pilot output on the robot: `ssh ros@$(cat ~/.cache/robot_ctl_ip) rm -r uji_rio/hasil`.
 3. `alat/rekam_suara.sh mulai`
-   - Ketik dB terukur saat diminta (tenang maks 48, 55, 65 dB(A) di posisi mikrofon).
-   - Tiap baris: Enter -> tekan **Berbicara** di layar -> ucapkan kalimat SEKALI.
-   - Tunggu robot selesai bicara; bila layar masih di halaman Berbicara tekan Kembali.
-   - Jangan ulangi kalau gagal. `u` hanya untuk gangguan jelas (alasan wajib).
-   - `q` berhenti; `mulai` lagi akan melanjutkan.
-4. `alat/rekam_suara.sh selesai` (kembali ke mode nyata).
+   - Enter measured dB when prompted (quiet max 48, 55, 65 dB(A) at mic position).
+   - Per row: press Enter → tap **Speak** on screen → say the sentence ONCE.
+   - Wait for the robot to finish speaking; press Back if still on the Speak screen.
+   - Do not repeat failed attempts. Use `u` only for clear external disturbances (reason required).
+   - `q` quits; running `mulai` again resumes.
+4. `alat/rekam_suara.sh selesai` (restores real mode).
 
-## Uji lain (alat bantu belum dibuat, isi manual di formulir)
-5. Sapaan kamera (18, kamera Jetson 2 harus dinyalakan), pengguna hilang (4).
-6. Terakhir, satu kali percobaan robot NYATA (setelah `selesai`, kunci lokalisasi dulu).
+## Other Tests (Manual Form Entry)
+5. Camera greeting (18 trials, Jetson 2 camera enabled), lost user (4 scenarios).
+6. Finally, one real-robot trial (after `selesai`, lock localization first).
 
-## Sesudah data lengkap
-7. Salin `data/mentah/` sebagai cadangan; olah WER, tingkat tangkap, latensi per jarak dan derau.
-8. Putar ulang audio ke model Whisper lain (tanpa Rio).
+## After Data Collection
+7. Back up `data/mentah/`; compute WER, capture rate, and latency by distance and noise.
+8. Replay audio on alternative Whisper models offline.
 
-## Status 27 November (dijeda, lanjut besok)
-- Selesai: suara 45/45, sapaan kamera 18/18. Tabel di data/hasil (olah.py, olah_sapaan.py).
-- Belum: pengguna hilang (robot NYATA; skenario "diganti orang lain" disarankan, butuh orang kedua), satu percobaan robot nyata.
-- Sebelum lanjut: robot ip; kamera Jetson 2 tidak menyala saat boot (sudo systemctl start kamera-pemandu, lalu robot kamera nyala);
-  aplikasi robot terakhir mode SIMULASI; untuk mode nyata: alat/rekam_suara.sh selesai, lalu kunci lokalisasi di Lobi.
+## Status on November 27 (Paused, Resumed Next Day)
+- Completed: voice 45/45, camera greeting 18/18. Tables in `data/hasil` (`olah.py`, `olah_sapaan.py`).
+- Pending: lost-user test (real robot; "replaced by another person" scenario recommended), one real-robot run.
+- Before resuming: check `robot ip`; Jetson 2 camera does not autostart on boot (`sudo systemctl start kamera-pemandu`, then `robot kamera nyala`).

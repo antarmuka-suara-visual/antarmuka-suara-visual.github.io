@@ -1,2 +1,2 @@
 # konfigurasi
-(Diisi saat layanan dipasang. Lihat ../README.md untuk peta folder dan port.)
+(Populated during service installation. See `../README.md` for folder map and ports.)

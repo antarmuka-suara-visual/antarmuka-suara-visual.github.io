@@ -1,30 +1,23 @@
-# Ucapan navigasi dan idle setelah tiba
-Patch untuk ~/robot_pemandu_ta_v9 yang sudah terpasang, bukan aplikasi mandiri.
-Hentikan aplikasi dengan Ctrl+C sebelum memasang.
+# Navigation Wording and Post-Arrival Idle Patch
+Patch for an existing `~/robot_pemandu_ta_v9` installation, not a standalone application.
+Stop the running app with `Ctrl+C` before applying.
 
+```bash
 unzip -o ~/Downloads/patch_v9_ikuti_saya_idle.zip -d ~
 cd ~/robot_pemandu_ta_v9
 source ~/robot_pemandu_ta/.venv/bin/activate
 bash run_v9.sh
+```
 
-Ucapan mulai navigasi manual maupun suara diakhiri "Silakan ikuti saya."
-Contoh: "Oke, saya antar ke ruangan Pak Sus di ruang Teknik Komputer.
-Silakan ikuti saya." Tujuan Lobi juga mendapat ajakan yang sama.
+Both manual and voice navigation-start utterances end with `"Silakan ikuti saya."` ("Please follow me.")
+Example: `"Oke, saya antar ke ruangan Pak Sus di ruang Teknik Komputer. Silakan ikuti saya."` The Lobby destination uses the same invitation.
 
-Saat layar tiba, aplikasi menunggu ucapan tiba selesai. Setelah itu, bila
-10 detik tidak ada interaksi, layar otomatis kembali idle. Sentuhan/klik,
-keyboard atau scroll mengulang waktu tunggu. Gerakan mouse tanpa klik tidak
-mengulang timer. Tombol Kembali ke Beranda tetap berfungsi langsung.
-Timer dibersihkan saat meninggalkan layar tiba agar tidak mengganggu pengguna
-berikutnya. ARRIVAL_IDLE_SECONDS bisa diatur pada konfigurasi yang dibaca
-launcher, antara 1 dan 600 detik; default 10 detik.
+On the arrival screen, the app waits for the arrival utterance to finish. Afterward, if there is no interaction for 10 seconds, the screen automatically returns to idle. Touch/click, keyboard, or scroll resets the timer. Mouse movement without clicking does not reset it. The Return to Home button continues to work immediately.
+The timer is cleared when leaving the arrival screen so it cannot interfere with the next user. `ARRIVAL_IDLE_SECONDS` can be configured between 1 and 600 seconds (default: `10`).
 
-UI tetap memakai v9 tanpa perubahan CSS/layout, tombol tambahan atau countdown.
-Aturan lokasi tidak mengantar, navigasi otomatis dari perintah antar, suara
-manual, nama panggilan, dan penyembunyian teks teknis tetap dipertahankan.
-Tidak mengganti database, config.env atau folder proyek utama.
+The UI remains v9 with no CSS/layout changes, extra buttons, or countdown display.
+Location-only rules, automatic navigation from guiding commands, manual speech, nicknames, and hiding technical text are preserved.
+Does not overwrite the database, `config.env`, or main project folder.
 
-Kembali idle hanya perubahan layar, BUKAN robot bergerak kembali ke lobi.
-Navigasi masih simulasi 9 detik. Browser diuji dengan timer 2 detik untuk
-mempercepat pengujian; default paket divalidasi tetap 10 detik. Audio pada uji
-memakai mock; uji speaker/Whisper/model nyata tetap di perangkat pengguna.
+Returning to idle is a screen transition only, NOT a physical robot return to the lobby.
+Navigation in standalone mode remains a 9-second simulation. Browser tests used a 2-second timer for speed; the packaged default remains 10 seconds. Tests used mocked audio; real speakers, Whisper, and live models require on-device verification.
