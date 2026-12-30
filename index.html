@@ -36,7 +36,7 @@
 <div id="approach" class="band"><div class="inner">
   <div class="title"><h2>Technical Approach</h2></div>
   <div class="figure"><a href="static/images/pipeline.png"><img src="static/images/pipeline.png" alt="System overview from microphone, touchscreen, and Brio camera to Nav2 navigation and spoken response"></a><div class="caption">System overview: voice commands (Whisper, rules + qwen2.5:1.5b) and touchscreen selections resolve to a registered destination sent to Nav2 navigation, while Supertonic delivers spoken replies. In parallel, the Brio camera feeds YOLO11n and face embeddings to lock onto the user and pause navigation when the user falls behind.</div></div>
-  <div class="figure"><a href="static/images/kamera.jpg"><img src="static/images/kamera.jpg" alt="Real-robot Brio camera snapshots showing user tracking and multiple visitors"></a><div class="caption">Brio camera snapshots from a real robot run (eyes blurred). Green bounding boxes indicate people facing the camera.</div></div>
+  <div class="figure"><a href="static/images/kamera.jpg"><img src="static/images/kamera.jpg" alt="Real-robot Brio camera snapshots showing user tracking and multiple visitors"></a><div class="caption">Brio camera snapshots from a real robot run (eyes blurred). Green bounding boxes labeled &ldquo;FACING&rdquo; indicate people facing the camera.</div></div>
   <div class="figure"><a href="static/images/perilaku.png"><img src="static/images/perilaku.png" alt="Timeline of robot waiting behavior during a real robot run"></a><div class="caption">Waiting behavior during one real-robot trip: the robot stopped 2.0 s after losing the user, gave a reminder at 15.4 s, and gave up at 45.4 s. The plot shows robot state (guiding, waiting, idle), detected person count, camera and LiDAR distances, robot speed, and key interaction events including polite obstacle alerts (&ldquo;excuse me&rdquo; / &ldquo;thank you&rdquo;).</div></div>
 </div></div>
 
@@ -65,9 +65,9 @@
 <div id="code" class="band"><div class="inner"><div class="title"><h2>Code</h2></div>
   <p>This repository releases the voice, touchscreen, and camera perception modules of the Tela indoor guide robot. The DBL-GNG navigation planner and pretrained model weights are not included.</p>
   <ul class="code-list">
-    <li><code>2_kode_robot_ui_suara</code>: touchscreen interface, microphone capture, voice command handling, and navigation bridge (Jetson 1)</li>
-    <li><code>3_kode_kamera_yolo</code>: person detection, face and body embeddings, and user-lock state machine (Jetson 2)</li>
-    <li><code>4_kode_layanan_suara_jetson2</code>: remote Whisper speech-to-text and Supertonic text-to-speech service (Jetson 2)</li>
+    <li><code>2_robot_ui_voice</code>: touchscreen interface, microphone capture, voice command handling, and navigation bridge (Jetson 1)</li>
+    <li><code>3_camera_yolo</code>: person detection, face and body embeddings, and user-lock state machine (Jetson 2)</li>
+    <li><code>4_voice_service_jetson2</code>: remote Whisper speech-to-text and Supertonic text-to-speech service (Jetson 2)</li>
     <li><code>data</code>: evaluation results, test protocols, and analysis scripts</li>
   </ul>
   <p>Repository: <a href="https://github.com/antarmuka-suara-visual/antarmuka-suara-visual.github.io">github.com/antarmuka-suara-visual/antarmuka-suara-visual.github.io</a></p>

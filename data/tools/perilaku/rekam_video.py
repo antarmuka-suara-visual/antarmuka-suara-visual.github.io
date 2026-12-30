@@ -27,7 +27,7 @@ with open(out / 'bingkai.csv', 'w', newline='') as f:
         for p in people:
             x1, y1, x2, y2 = p.box; c = (0, 220, 0) if p.looking else (0, 200, 255)
             cv2.rectangle(frame, (x1, y1), (x2, y2), c, 2)
-            cv2.putText(frame, f"#{p.track_id} {f'{p.distance_m:.1f} m' if p.distance_m else '? m'}{' MENATAP' if p.looking else ''}", (x1, max(y1 - 8, 18)), cv2.FONT_HERSHEY_SIMPLEX, 0.65, c, 2)
+            cv2.putText(frame, f"#{p.track_id} {f'{p.distance_m:.1f} m' if p.distance_m else '? m'}{' FACING' if p.looking else ''}", (x1, max(y1 - 8, 18)), cv2.FONT_HERSHEY_SIMPLEX, 0.65, c, 2)
         if vw is None:
             vw = cv2.VideoWriter(str(out / 'kamera_mentah.mp4'), cv2.VideoWriter_fourcc(*'mp4v'), 10, (wd, h)); t0 = t; n = 0
         while n <= (t - t0) * 10:                   # 10 bingkai per detik sesuai jam asli

@@ -1,0 +1,6 @@
+id,sentence_indonesian,sentence_en,n,captured,correct_commands,correct_commands_percent,ci95_percent,wrong_trip,wer_all,wer_captured,response_median_s,response_min_s,response_max_s
+1,Antarkan saya ke Pak Rian,Take me to Pak Rian,9,9,9,100.0,70-100,0,8.9,8.9,1.4,1.0,2.0
+2,Di mana ruangan Pak Yani?,Where is Pak Yani's room?,9,9,9,100.0,70-100,0,2.2,2.2,0.8,0.8,0.8
+3,Tolong antar saya ke Bu Fanda,Please take me to Bu Fanda,9,8,4,44.4,19-73,0,31.5,22.9,1.0,0.8,1.5
+4,Antar saya ke Lobi,Take me to the lobby,9,9,9,100.0,70-100,0,19.4,19.4,0.9,0.8,2.2
+5,Ruangan apa saja yang bisa dituju?,Which rooms can I go to?,9,9,8,88.9,56-98,0,5.6,5.6,0.8,0.8,1.9

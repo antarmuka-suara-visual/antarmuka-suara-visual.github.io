@@ -64,6 +64,6 @@ Estimated total duration: 1–1.5 hours.
 Single speaker, 5 trials per cell: results describe performance with one speaker's voice in the test room, not general users. Low-volume utterances are intentionally rejected by the app, influencing capture distance. Distances stop at 1.5 m, so maximum range is untested. Greeting threshold is roughly 1.5–1.6 m.
 
 # 8. Before Starting
-1. Install the automated recorder (`alat/rekam_suara.sh`, see `alat/LANGKAH.md`) and test 3 pilot utterances.
+1. Install the automated recorder (`tools/rekam_suara.sh`, see `tools/STEPS.md`) and test 3 pilot utterances.
 2. Start and verify the Jetson 2 camera.
 3. Run 3 dry-run utterances to confirm the workflow.

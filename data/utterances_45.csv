@@ -1,0 +1,46 @@
+no,noise,measured_dba,distance_m,sentence_indonesian,sentence_en,transcript_indonesian,captured,intent,correct,wrong_trip,wer_percent,time_to_first_sound_s,speech_level,speech_threshold,audio,note
+1,quiet,48,0.5,Antarkan saya ke Pak Rian,Take me to Pak Rian,Antarkan saya ke Pak Rian.,1,navigate,1,0,0.0,2.0,0.368,0.160,01_tenang_0.5m_k1_131957.wav,
+2,quiet,48,0.5,Tolong antar saya ke Bu Fanda,Please take me to Bu Fanda,Tolong antar saya ke Bu Fanda,1,navigate,1,0,0.0,1.0,0.333,0.045,02_tenang_0.5m_k3_132108.wav,
+3,quiet,48,0.5,Di mana ruangan Pak Yani?,Where is Pak Yani's room?,Di mana ruangan Pak Yani?,1,ask_location,1,0,0.0,0.8,0.310,0.045,03_tenang_0.5m_k2_165313.wav,re-recorded: audio was not saved the first time
+4,quiet,48,0.5,Ruangan apa saja yang bisa dituju?,Which rooms can I go to?,Ruangan apa saja yang bisa dituju,1,list_destinations,1,0,0.0,0.8,0.295,0.045,04_tenang_0.5m_k5_132131.wav,NOTE: compiled from the application log (the recorder missed the button); audio saved
+5,quiet,48,0.5,Antar saya ke Lobi,Take me to the lobby,Antar saya ke Lobi.,1,navigate,1,0,0.0,0.9,0.256,0.045,05_tenang_0.5m_k4_165448.wav,re-recorded: audio was not saved the first time
+6,quiet,48,1.0,Tolong antar saya ke Bu Fanda,Please take me to Bu Fanda,Tolong antar saya ke Bu Fanda.,1,navigate,1,0,0.0,1.2,0.277,0.160,06_tenang_1.0m_k3_165526.wav,
+7,quiet,48,1.0,Antar saya ke Lobi,Take me to the lobby,antar saya ke Lobi.,1,navigate,1,0,0.0,0.8,0.208,0.045,07_tenang_1.0m_k4_165705.wav,
+8,quiet,48,1.0,Antarkan saya ke Pak Rian,Take me to Pak Rian,Antar saya ke Pak Rian.,1,navigate,1,0,20.0,1.6,0.183,0.045,08_tenang_1.0m_k1_165727.wav,
+9,quiet,48,1.0,Di mana ruangan Pak Yani?,Where is Pak Yani's room?,Di mana ruangan Pak Yani?,1,ask_location,1,0,0.0,0.8,0.237,0.045,09_tenang_1.0m_k2_165744.wav,
+10,quiet,48,1.0,Ruangan apa saja yang bisa dituju?,Which rooms can I go to?,ruangan apa saja yang bisa dituju.,1,list_destinations,1,0,0.0,0.8,0.199,0.045,10_tenang_1.0m_k5_165802.wav,
+11,quiet,48,1.5,Di mana ruangan Pak Yani?,Where is Pak Yani's room?,Di mana ruangan Pak Yani?,1,ask_location,1,0,0.0,0.8,0.286,0.160,11_tenang_1.5m_k2_165835.wav,
+12,quiet,48,1.5,Antar saya ke Lobi,Take me to the lobby,antar saya ke Lobi.,1,navigate,1,0,0.0,0.9,0.220,0.045,12_tenang_1.5m_k4_170434.wav,
+13,quiet,48,1.5,Antarkan saya ke Pak Rian,Take me to Pak Rian,Antarkan saya ke Pak Rian,1,navigate,1,0,0.0,2.0,0.256,0.045,13_tenang_1.5m_k1_170530.wav,
+14,quiet,48,1.5,Tolong antar saya ke Bu Fanda,Please take me to Bu Fanda,Tolong antar saya ke Bukanda,1,unknown,0,0,33.3,0.8,0.212,0.045,14_tenang_1.5m_k3_170549.wav,
+15,quiet,48,1.5,Ruangan apa saja yang bisa dituju?,Which rooms can I go to?,ruangan apa saja yang bisa dituju.,1,list_destinations,1,0,0.0,0.8,0.211,0.045,15_tenang_1.5m_k5_170610.wav,
+16,55 dBA,56,1.5,Antarkan saya ke Pak Rian,Take me to Pak Rian,Antarkan saya ke Pak Rian.,1,navigate,1,0,0.0,1.1,0.297,0.160,16_55_1.5m_k1_171746.wav,
+17,55 dBA,56,1.5,Antar saya ke Lobi,Take me to the lobby,"Antarkya, Lobi.",1,navigate,1,0,75.0,1.7,0.210,0.148,17_55_1.5m_k4_171855.wav,
+18,55 dBA,56,1.5,Ruangan apa saja yang bisa dituju?,Which rooms can I go to?,Ruangan apa saja yang bisa dituju,1,list_destinations,1,0,0.0,0.8,0.208,0.118,18_55_1.5m_k5_171915.wav,
+19,55 dBA,56,1.5,Tolong antar saya ke Bu Fanda,Please take me to Bu Fanda,Allah mantar saya tutupkan Lobi.,1,ask_location,0,0,83.3,0.8,0.171,0.083,19_55_1.5m_k3_171934.wav,NOTE: researcher confirmed that the correct reference sentence was spoken; result counted
+20,55 dBA,56,1.5,Di mana ruangan Pak Yani?,Where is Pak Yani's room?,di mana ruangan Pak Yani.,1,ask_location,1,0,0.0,0.8,0.255,0.100,20_55_1.5m_k2_171951.wav,
+21,55 dBA,56,0.5,Antar saya ke Lobi,Take me to the lobby,Antar saya ke Lobi.,1,navigate,1,0,0.0,0.8,0.268,0.111,21_55_0.5m_k4_171134.wav,NOTE: distance corrected from 1.5 to 0.5 m on the researcher's account (first logged as no. 17)
+22,55 dBA,56,0.5,Tolong antar saya ke Bu Fanda,Please take me to Bu Fanda,Tolong antar saya ke Bu Fanda,1,navigate,1,0,0.0,1.0,0.251,0.108,22_55_0.5m_k3_171216.wav,NOTE: distance corrected from 1.5 to 0.5 m on the researcher's account (first logged as no. 19)
+23,55 dBA,56,0.5,Di mana ruangan Pak Yani?,Where is Pak Yani's room?,Di mana ruangan Pak Yani?,1,ask_location,1,0,0.0,0.8,0.272,0.045,23_55_0.5m_k2_171233.wav,NOTE: distance corrected from 1.5 to 0.5 m on the researcher's account (first logged as no. 20)
+24,55 dBA,56,0.5,Antarkan saya ke Pak Rian,Take me to Pak Rian,Antarkan saya ke Pak Rian.,1,navigate,1,0,0.0,1.8,0.300,0.160,24_55_0.5m_k1_171036.wav,NOTE: distance corrected from 1.5 to 0.5 m on the researcher's account (first logged as no. 16)
+25,55 dBA,56,0.5,Ruangan apa saja yang bisa dituju?,Which rooms can I go to?,Ruangan apa saja yang bisa dituju?,1,list_destinations,1,0,0.0,0.8,0.105,0.052,25_55_0.5m_k5_171154.wav,NOTE: distance corrected from 1.5 to 0.5 m on the researcher's account (first logged as no. 18)
+26,55 dBA,56,1.0,Antar saya ke Lobi,Take me to the lobby,Antara saya ke Lobi.,1,navigate,1,0,25.0,0.9,0.242,0.160,26_55_1.0m_k4_171516.wav,
+27,55 dBA,56,1.0,Di mana ruangan Pak Yani?,Where is Pak Yani's room?,Di mana ruangan Pak Yani?,1,ask_location,1,0,0.0,0.8,0.241,0.115,27_55_1.0m_k2_171609.wav,
+28,55 dBA,56,1.0,Tolong antar saya ke Bu Fanda,Please take me to Bu Fanda,,0,,0,0,100.0,,0.134,0.160,28_55_1.0m_k3_171625.wav,
+29,55 dBA,56,1.0,Antarkan saya ke Pak Rian,Take me to Pak Rian,Antar saya ke Pak Rian.,1,navigate,1,0,20.0,1.4,0.150,0.077,29_55_1.0m_k1_171642.wav,
+30,55 dBA,56,1.0,Ruangan apa saja yang bisa dituju?,Which rooms can I go to?,Ruangan apa saja yang bisa ditujui,1,list_destinations,1,0,16.7,1.4,0.191,0.072,30_55_1.0m_k5_171713.wav,
+31,65 dBA,67,1.0,Tolong antar saya ke Bu Fanda,Please take me to Bu Fanda,Tolong lantar saya ke Buru Fanda.,1,ask_location,0,0,33.3,0.9,0.180,0.095,31_65_1.0m_k3_172431.wav,
+32,65 dBA,67,1.0,Di mana ruangan Pak Yani?,Where is Pak Yani's room?,Di mana ruang Pak Yani?,1,ask_location,1,0,20.0,0.8,0.230,0.049,,"NOTE: the speaker's first utterance was captured by automatic re-listening; taken from the application log, audio not recorded"
+33,65 dBA,67,1.0,Antar saya ke Lobi,Take me to the lobby,Antara saya ke Lobi.,1,navigate,1,0,25.0,1.3,0.142,0.045,33_65_1.0m_k4_172549.wav,
+34,65 dBA,67,1.0,Ruangan apa saja yang bisa dituju?,Which rooms can I go to?,Tidak ada apa saja yang bisa dituju,1,clarify,0,0,33.3,1.9,0.153,0.045,34_65_1.0m_k5_172616.wav,
+35,65 dBA,67,1.0,Antarkan saya ke Pak Rian,Take me to Pak Rian,Antara saya ke Pak Rian.,1,navigate,1,0,20.0,1.1,0.174,0.045,35_65_1.0m_k1_172638.wav,
+36,65 dBA,67,1.5,Antar saya ke Lobi,Take me to the lobby,antar saya Lobi.,1,navigate,1,0,25.0,2.2,0.355,0.160,36_65_1.5m_k4_172706.wav,
+37,65 dBA,67,1.5,Di mana ruangan Pak Yani?,Where is Pak Yani's room?,Di mana ruangan Pak Yani?,1,ask_location,1,0,0.0,0.8,0.249,0.160,37_65_1.5m_k2_173100.wav,
+38,65 dBA,67,1.5,Ruangan apa saja yang bisa dituju?,Which rooms can I go to?,Ruangan apa saja yang bisa dituju,1,list_destinations,1,0,0.0,0.8,0.136,0.050,38_65_1.5m_k5_173115.wav,
+39,65 dBA,67,1.5,Antarkan saya ke Pak Rian,Take me to Pak Rian,Antar saya ke Pak Rian.,1,navigate,1,0,20.0,1.0,0.140,0.045,39_65_1.5m_k1_173134.wav,
+40,65 dBA,67,1.5,Tolong antar saya ke Bu Fanda,Please take me to Bu Fanda,Tolong antar saya ke Tupanda.,1,unknown,0,0,33.3,1.5,0.136,0.045,40_65_1.5m_k3_173151.wav,
+41,65 dBA,67,0.5,Antarkan saya ke Pak Rian,Take me to Pak Rian,Antarkan saya ke Pak Rian.,1,navigate,1,0,0.0,1.0,0.221,0.160,41_65_0.5m_k1_172230.wav,
+42,65 dBA,67,0.5,Di mana ruangan Pak Yani?,Where is Pak Yani's room?,Di mana ruangan Pak Yani?,1,ask_location,1,0,0.0,0.8,0.172,0.045,42_65_0.5m_k2_172308.wav,
+43,65 dBA,67,0.5,Antar saya ke Lobi,Take me to the lobby,Antara saya ke Lobi.,1,navigate,1,0,25.0,1.7,0.176,0.045,43_65_0.5m_k4_172324.wav,
+44,65 dBA,67,0.5,Ruangan apa saja yang bisa dituju?,Which rooms can I go to?,ruangan apa saja yang bisa dituju.,1,list_destinations,1,0,0.0,0.8,0.201,0.045,44_65_0.5m_k5_172342.wav,
+45,65 dBA,67,0.5,Tolong antar saya ke Bu Fanda,Please take me to Bu Fanda,Tolong antar saya ke Bu Fanda,1,navigate,1,0,0.0,1.2,0.187,0.045,45_65_0.5m_k3_172401.wav,

@@ -1,4 +1,4 @@
-derau_dBA,jarak_m,n,tertangkap,perintah_benar,perintah_benar_persen,ik95_persen,salah_gerak,wer_semua,wer_tertangkap,respons_median_s,respons_min_s,respons_maks_s
+noise_dBA,distance_m,n,captured,correct_commands,correct_commands_percent,ci95_percent,wrong_trip,wer_all,wer_captured,response_median_s,response_min_s,response_max_s
 48,0.5,5,5,5,100.0,57-100,0,0.0,0.0,0.9,0.8,2.0
 48,1.0,5,5,5,100.0,57-100,0,3.8,3.8,0.8,0.8,1.6
 48,1.5,5,5,4,80.0,38-96,0,7.7,7.7,0.8,0.8,2.0

@@ -1,0 +1,9 @@
+no,stage,expected,sim_time,sim_result,real_time,real_result
+1,"User locked, robot departs","lock, then depart",13:14:41,pass,13:52:03,pass
+2,Person blocks the hallway,"stop, say ""excuse me"", then ""thank you""",-,not tested (simulation mode),13:52:10,"pass: stopped, ""excuse me""; ""thank you"" 2.5 s later (person detected by LiDAR at 0.68 m)"
+3,User leaves,robot stops and waits,13:14:50,pass: 2.0 s after disappearance,13:52:36,pass: 2.0 s after disappearance
+4,"Two other people, user absent","rejected, robot stays stopped",around 13:15:07,pass: about 8 s,around 13:52:46,pass: about 12 s
+5,User rejoins (3 people),"user recognized, resume",13:15:16,pass: face 0.84,13:52:59,pass: face 0.84
+6,"User leaves, other people in front of the camera",rejected,13:15:35,"pass: 1 person, about 6 s",13:53:15,"pass: 2 people, then 1 other person until the robot gave up"
+7,User does not return,"remind, give up, start returning",13:16:38,pass: reminded at 15.1 s; gave up at 45.0 s; started returning,13:54:01,pass: reminded at 15.4 s; gave up at 45.4 s; started returning
++,"Extra: user briefly out of view, then returns","stop, then resume",13:15:42,pass: face 0.76,13:52:14 / 13:52:23,pass: face 0.65

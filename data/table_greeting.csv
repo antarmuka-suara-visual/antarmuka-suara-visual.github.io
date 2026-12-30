@@ -1,0 +1,5 @@
+distance_m,facing_greeted,not_facing_wrongly_greeted,as_expected,person_detected,delay_median_s,delay_min_s,delay_max_s
+0.5,3/3,0/3,6/6,6/6,4.7,4.5,6.7
+1.0,3/3,0/3,6/6,6/6,4.3,4.1,4.5
+1.5,0/3,0/3,3/6,6/6,,,
+all,6/9,0/9,15/18,18/18,4.5,4.1,6.7

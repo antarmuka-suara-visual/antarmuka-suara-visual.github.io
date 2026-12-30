@@ -28,23 +28,23 @@ flowchart LR
 
 | Folder | Contents | Runs on |
 |---|---|---|
-| `2_kode_robot_ui_suara` | Touchscreen UI, microphone, voice commands, navigation bridge | Jetson 1 |
-| `3_kode_kamera_yolo` | Person detection, face/body embeddings, user lock | Jetson 2 |
-| `4_kode_layanan_suara_jetson2` | Whisper STT and Supertonic TTS service | Jetson 2 |
+| `2_robot_ui_voice` | Touchscreen UI, microphone, voice commands, navigation bridge | Jetson 1 |
+| `3_camera_yolo` | Person detection, face/body embeddings, user lock | Jetson 2 |
+| `4_voice_service_jetson2` | Whisper STT and Supertonic TTS service | Jetson 2 |
 | `data` | Evaluation results, test protocols, and analysis scripts | |
 
 ## Setup
 
 ```bash
 # Voice and touchscreen interface
-cd 2_kode_robot_ui_suara
+cd 2_robot_ui_voice
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements_v9.txt
 ```
 
 ```bash
 # Camera perception (from repository root, in a new terminal)
-cd 3_kode_kamera_yolo
+cd 3_camera_yolo
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
@@ -52,12 +52,12 @@ pip install -r requirements.txt
 ## Run
 
 ```bash
-# Inside 2_kode_robot_ui_suara, then open http://127.0.0.1:8000/
+# Inside 2_robot_ui_voice, then open http://127.0.0.1:8000/
 python Robot_Pemandu_v9.py --port 8000
 ```
 
 ```bash
-# Inside 3_kode_kamera_yolo (q to quit, r to reset user lock)
+# Inside 3_camera_yolo (q to quit, r to reset user lock)
 python main.py
 ```
 
@@ -75,7 +75,7 @@ Model files (`.pt`, `.onnx`, `.task`, Whisper, Ollama) are not included and must
 
 ## Evaluation Results
 
-39 of 45 voice commands were handled correctly (86.7%), with a WER of 13.7% and a median response time of 0.9 s (single speaker, simulation mode, camera disabled). Camera greetings behaved as expected in 15 of 18 trials (one person). Detailed tables and scripts are available in the `data` folder.
+39 of 45 voice commands were handled correctly (86.7%), with a WER of 13.7% and a median response time of 0.9 s (single speaker, simulation mode, camera disabled). Camera greetings behaved as expected in 15 of 18 trials (one person). Detailed tables and scripts are available in the `data` folder. Speech was recorded in Indonesian, so the tables keep the original sentences and transcripts (columns ending in `_indonesian`) next to an English translation of each test sentence. The analysis scripts in `data/tools` use the original Indonesian column and file names.
 
 ## Third-Party License
 
