@@ -1,4 +1,4 @@
-# Robot Pemandu v9 — User UI + Latest Integrated Backend
+# Guide Robot v9 — User UI + Latest Integrated Backend
 
 ## Run on Laptop
 Download the ZIP to Downloads first:
@@ -28,11 +28,11 @@ The original version is kept in `reference/Robot_Pemandu_v9_original.py` and the
 - 10 lecturers and 56 aliases linked to SQLite.
 - Full names and honorific nicknames: Pak Sus, Pak Ubai, Pak Yani, Pak Pang, Bu Orin, Bu Fanda, Pak Al, Pak Rian, Pak Roni, Pak Isa.
 - Laptop microphone -> Faster-Whisper -> local/LLM intent -> SQLite -> TTS response.
-- Location questions, "siapa Pak Sus", a lecturer name alone, or "mau bertemu Pak Sus" ONLY answer with the department room; they do not offer or start guiding.
-- "Antarkan saya ke Pak Sus" or "Bawa saya ke Bu Orin" starts automatic navigation immediately after the target and waypoint are validated, without waiting for TTS to finish.
-- Answering "iya" after location info is not treated as permission to start navigation.
+- Location questions, "who is Mr. Sus", a lecturer name alone, or "I want to meet Mr. Sus" ONLY answer with the department room; they do not offer or start guiding.
+- "Take me to Mr. Sus" or "Bring me to Ms. Orin" starts automatic navigation immediately after the target and waypoint are validated, without waiting for TTS to finish.
+- Answering "yes" after location info is not treated as permission to start navigation.
 - Manual speech triggers on greeting, selecting a department/lecturer, Start Navigation, cancel, and simulated arrival.
-- Guiding utterance: `"Oke, saya antar ke ruangan Pak Sus di ruang Teknik Komputer."`
+- Guiding utterance: `"Okay, I will guide you to Mr. Sus's room in the Computer Engineering room."`
 - Manual speech is interrupted by the next click or microphone press so audio does not overlap.
 - The UI does not expose model loading states, raw transcripts, or technical exceptions. The panel shows only simple messages and robot replies.
 - Process/error details remain available in the terminal/browser console for debugging.

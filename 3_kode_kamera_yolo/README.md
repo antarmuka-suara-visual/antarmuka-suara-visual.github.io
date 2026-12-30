@@ -70,7 +70,7 @@ Note: MediaPipe `aarch64` wheels target Python 3.10 (JetPack 6). If unavailable,
 | Locked user disappears while unused for 8 s | Lock released sooner. |
 | **Returning** to lobby | Not considered "in use": creates no lock and releases any existing lock. |
 | "In use" state unknown (connection drop) | Neither locks nor releases (fail-safe). |
-| Guiding, locked user **missing** >4 s (after 6 s grace) | Robot **pauses**, speaks `"Sepertinya Anda tertinggal…"`, shows banner. Trip stays alive. |
+| Guiding, locked user **missing** >4 s (after 6 s grace) | Robot **pauses**, speaks `"It looks like you fell behind…"`, shows banner. Trip stays alive. |
 | User returns (face **verified** stably for 1.5 s, <3.5 m) | Trip **resumes** to the same destination. Body similarity alone is insufficient. |
 | Waiting 20 s / 45 s | One reminder / gives up, ends trip, returns to lobby. |
 | **Cancel** button while paused | Cancels the trip immediately. |

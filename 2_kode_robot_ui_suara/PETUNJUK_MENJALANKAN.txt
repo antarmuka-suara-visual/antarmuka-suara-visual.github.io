@@ -47,7 +47,7 @@ D. FEATURES TO TRY ON SCREEN
 --------------------------------------------------------------------------------
 1. Idle Screen:
    Tap the red circular "Touch to Start" button. Cleo greets visitors warmly:
-   "Halo semuanya! Selamat datang di Telkom University..."
+   "Hello everyone! Welcome to Telkom University..."
 
 2. Animated Robot Character:
    Click directly on the robot character on screen to trigger its wave animation
@@ -63,7 +63,7 @@ D. FEATURES TO TRY ON SCREEN
 
 5. Voice Mode (Microphone):
    Open "Speak" on the main screen, press the microphone icon, and ask a
-   question (e.g., "Di mana ruangan Pak Sus?" or "Antarkan saya ke Lobi").
+   question (e.g., "Where is Mr. Sus's room?" or "Take me to the Lobby").
 
 --------------------------------------------------------------------------------
 E. KEY FOLDER STRUCTURE

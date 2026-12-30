@@ -9,8 +9,8 @@ source ~/robot_pemandu_ta/.venv/bin/activate
 bash run_v9.sh
 ```
 
-Both manual and voice navigation-start utterances end with `"Silakan ikuti saya."` ("Please follow me.")
-Example: `"Oke, saya antar ke ruangan Pak Sus di ruang Teknik Komputer. Silakan ikuti saya."` The Lobby destination uses the same invitation.
+Both manual and voice navigation-start utterances end with `"Please follow me."`
+Example: `"Okay, I will guide you to Mr. Sus's room in the Computer Engineering room. Please follow me."` The Lobby destination uses the same invitation.
 
 On the arrival screen, the app waits for the arrival utterance to finish. Afterward, if there is no interaction for 10 seconds, the screen automatically returns to idle. Touch/click, keyboard, or scroll resets the timer. Mouse movement without clicking does not reset it. The Return to Home button continues to work immediately.
 The timer is cleared when leaving the arrival screen so it cannot interfere with the next user. `ARRIVAL_IDLE_SECONDS` can be configured between 1 and 600 seconds (default: `10`).

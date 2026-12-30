@@ -33,7 +33,7 @@
 - **Camera offline:** the robot does not stop for the camera.
 
 ## 6. Obstacle Courtesy (`src/nav_guard.py`, LiDAR-based, not camera)
-Person ahead ≤1.3 m while robot moves slowly for 1 s, or ≤0.9 m: speaks `"permisi"` ("excuse me"). Path clears: speaks `"terima kasih"` ("thank you"). Blocked for 20 s: announces finding another path.
+Person ahead ≤1.3 m while robot moves slowly for 1 s, or ≤0.9 m: speaks `"excuse me"`. Path clears: speaks `"thank you"`. Blocked for 20 s: announces finding another path.
 
 ## 7. Voice Pipeline
 - `src/mic.py`: microphone capture, noise suppression, speech onset/offset detection.
