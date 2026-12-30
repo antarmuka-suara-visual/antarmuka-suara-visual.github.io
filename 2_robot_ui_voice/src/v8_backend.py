@@ -13,8 +13,8 @@ import threading
 import time
 import uuid
 from pathlib import Path
-from dosen_registry import DOSEN, ensure_registry, lecturer_matches, koreksi_nama
-from identitas import NAMA
+from lecturer_registry import DOSEN, ensure_registry, lecturer_matches, koreksi_nama
+from identity import NAMA
 import remote_voice
 from llm_robot import ucapan_navigasi
 from nav_controller import create_controller, NavError
@@ -947,7 +947,7 @@ class Backend:
         if not yaml or not Path(yaml).is_file():
             raise ValueError('Peta navigasi belum diatur (NAV_MAP_YAML).')
         wp=os.environ.get('NAV_WAYPOINTS') or str(BASE/'config'/'waypoints_real.json')
-        return build_bundle(yaml,BASE/'config'/'semantik'/f'{Path(yaml).stem}.json',wp)
+        return build_bundle(yaml,BASE/'config'/'semantic'/f'{Path(yaml).stem}.json',wp)
 
     def _warm_llm(self):
         t=time.monotonic()

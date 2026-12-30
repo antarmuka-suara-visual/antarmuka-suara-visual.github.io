@@ -7,7 +7,7 @@ export DBUS_SESSION_BUS_ADDRESS=unix:path=$XDG_RUNTIME_DIR/bus
 SC="systemctl --user"
 say() { printf '%s\n' "$*"; }
 
-app_pids() { ps -eo pid,args | grep -E "python Robot_Pemandu_v9.py|bash run_jetson_nav.sh|bash ./run_jetson.sh" | grep -v grep | awk '{print $1}' | tr '\n' ' '; }
+app_pids() { ps -eo pid,args | grep -E "python Guide_Robot_v9.py|bash run_jetson_nav.sh|bash ./run_jetson.sh" | grep -v grep | awk '{print $1}' | tr '\n' ' '; }
 
 api() {  # api GET/POST jalur [json]  -> cetak JSON; gagal -> kosong
   "$BASE/.venv_jetson/bin/python" -I - "$@" <<'PY' 2>/dev/null
@@ -51,11 +51,11 @@ start_app() {
 }
 
 summary() {
-  bash cek_kesehatan.sh 2>&1 | grep -E '^\[(WARN|FAIL)\]|^RINGKASAN|^SIAP|^BELUM|lokalisasi:|tujuan siap|peta titik'
+  bash health_check.sh 2>&1 | grep -E '^\[(WARN|FAIL)\]|^RINGKASAN|^SIAP|^BELUM|lokalisasi:|tujuan siap|peta titik'
 }
 
 kamera_status() {
-  if $SC is-active --quiet robot-kamera.service 2>/dev/null; then say "pengalir video : layanan aktif"; else say "pengalir video : layanan TIDAK aktif"; fi
+  if $SC is-active --quiet robot-camera.service 2>/dev/null; then say "pengalir video : layanan aktif"; else say "pengalir video : layanan TIDAK aktif"; fi
   curl -s -m 3 http://127.0.0.1:8767/health 2>/dev/null | python3 -c 'import sys,json
 try:
     d=json.load(sys.stdin); print("   camera_ok=%s fps=%s klien=%s jpeg_mentah=%s menyerah=%s perangkat=%s" % (d["camera_ok"], d["fps"], d["clients"], d["raw_jpeg"], d["gave_up"], d["device"]))
@@ -105,15 +105,15 @@ case "$cmd" in
     sub=${1:-status}
     case "$sub" in
       nyala)  # sekali saja: kamera tidak boleh dibuka-tutup berulang (pernah mematikan controller USB Jetson)
-        if $SC is-active --quiet robot-kamera.service; then say "pengalir sudah berjalan"
+        if $SC is-active --quiet robot-camera.service; then say "pengalir sudah berjalan"
         else
           lsusb | grep -q BRIO || { say "GAGAL: Brio tidak terdeteksi di USB"; exit 1; }
-          $SC start robot-kamera.service; sleep 8
+          $SC start robot-camera.service; sleep 8
         fi
         kamera_status ;;
-      berhenti) $SC stop robot-kamera.service; say "pengalir video dihentikan (kamera dilepas dengan bersih)" ;;
+      berhenti) $SC stop robot-camera.service; say "pengalir video dihentikan (kamera dilepas dengan bersih)" ;;
       status) kamera_status ;;
-      log) journalctl --user -u robot-kamera.service -n 40 --no-pager ;;
+      log) journalctl --user -u robot-camera.service -n 40 --no-pager ;;
       *) say "pakai: kamera nyala | berhenti | status | log"; exit 2 ;;
     esac ;;
   pemetaan-mulai)  # peta BARU: Nav2 & aplikasi dimatikan (peta lama berhenti terbit ke /map); hardware tetap. Arg 'gui' = hanya bersihkan (SLAM dijalankan GUI di laptop)
@@ -145,8 +145,8 @@ PY
   pemetaan-selesai)  # pakai peta hasil pemetaan: SLAM berhenti, Nav2 + UI menyala dengan peta itu
     exec bash "$0" ganti-peta "${1:?pakai: pemetaan-selesai NAMA}" ;;
   peta-info)
-    python3 -I tools/peta_ctl.py daftar-peta; say "planner global aktif: $(conf_get ROBOT_PLANNER | grep . || echo gng)  (gng = DBL-GNG + A*, nav2 = planner bawaan Nav2)" ;;
-  peta-impor) python3 -I tools/peta_ctl.py impor-peta "$@" ;;
+    python3 -I tools/map_ctl.py daftar-peta; say "planner global aktif: $(conf_get ROBOT_PLANNER | grep . || echo gng)  (gng = DBL-GNG + A*, nav2 = planner bawaan Nav2)" ;;
+  peta-impor) python3 -I tools/map_ctl.py impor-peta "$@" ;;
   planner-daftar)
     act=$(conf_get ROBOT_PLANNER | grep . || echo gng)
     for p in $PLANNERS; do planner_ok "$p" && st="terpasang" || st="BELUM dipasang (robot planner pasang)"; printf '%s %-10s %s\n' "$([[ $p == "$act" ]] && echo '*' || echo ' ')" "$p" "$st"; done
@@ -165,7 +165,7 @@ PY
     st=$(trip_status)
     [[ $st == navigating || $st == preparing || $st == starting ]] && { say "DITOLAK: robot sedang mengantar (status $st)."; exit 1; }
     say "1/4 menghentikan aplikasi..."; stop_app
-    say "2/4 menyiapkan titik untuk peta $nama..."; python3 -I tools/peta_ctl.py aktifkan-peta "$nama"
+    say "2/4 menyiapkan titik untuk peta $nama..."; python3 -I tools/map_ctl.py aktifkan-peta "$nama"
     [[ -n $planner ]] && { set_conf ROBOT_PLANNER "$planner"; say "   planner global: $planner"; }
     say "3/4 pindah peta Nav2 + membangun roadmap DBL-GNG (bisa 1 menit)..."; timeout 300 "$HOME/robot.sh" nav "$nama" 2>&1 | tail -2
     wait_nav || { say "GAGAL: Nav2 tidak aktif setelah ganti peta"; exit 1; }
@@ -174,8 +174,8 @@ PY
     sub=${1:-cek}; shift || true
     export NAV_MAP_YAML=$HOME/explore_ws/src/guide_robot_nav/maps/$(grep -o 'ROBOT_MAP=.*' "$HOME/robot.conf" | cut -d= -f2).yaml
     case "$sub" in
-      cek) bash lokalisasi.sh cek 2>&1 | grep -E '"x"|"y"|"yaw"|"ok"|"skor"|catatan|kandidat_lain|GAGAL' ;;
-      terapkan) bash lokalisasi.sh terapkan "$@" ;;
+      cek) bash localize.sh cek 2>&1 | grep -E '"x"|"y"|"yaw"|"ok"|"skor"|catatan|kandidat_lain|GAGAL' ;;
+      terapkan) bash localize.sh terapkan "$@" ;;
       di)  # robot berdiri di sebuah titik yang dikenal (meja dosen / Lobi / Teknik ...): pose AMCL = koordinat titik itu (robot tidak bergerak)
         nama=${1:?pakai: lokalisasi di \"Pak Pang\"|Lobi|\"Teknik Komputer\"}
         xyz=$(python3 -I - "$nama" <<'PY'
@@ -190,12 +190,12 @@ print(hit['x'], hit['y'], hit.get('yaw') or 0.0)
 PY
 ) || { say "Titik '$nama' tidak ada. Lihat: robot titik lihat"; exit 1; }
         set -- $xyz; say "Pose awal = titik $nama: x=$1 y=$2 yaw=$3 (robot harus berdiri di sekitar titik itu, menghadap searah yaw)"
-        bash lokalisasi.sh terapkan --dekat "$1" "$2" "$3" 2>&1 | grep -E 'Haluskan|Pose dikirim|PERINGATAN|GAGAL'; sleep 6; bash cek_kesehatan.sh 2>&1 | grep -E 'lokalisasi:' ;;
+        bash localize.sh terapkan --dekat "$1" "$2" "$3" 2>&1 | grep -E 'Haluskan|Pose dikirim|PERINGATAN|GAGAL'; sleep 6; bash health_check.sh 2>&1 | grep -E 'lokalisasi:' ;;
       otomatis)  # kandidat skor tertinggi dikirim ke AMCL walau ambigu, lalu diverifikasi lewat kecocokan scan-peta AMCL (robot tidak bergerak)
-        bash lokalisasi.sh terapkan --terbaik 2>&1 | grep -E 'skor|PERINGATAN|TIDAK dikirim|GAGAL|Pose dikirim|catatan'
-        sleep 8; r=$(bash cek_kesehatan.sh 2>&1 | grep -E 'lokalisasi:'); say "$r"
+        bash localize.sh terapkan --terbaik 2>&1 | grep -E 'skor|PERINGATAN|TIDAK dikirim|GAGAL|Pose dikirim|catatan'
+        sleep 8; r=$(bash health_check.sh 2>&1 | grep -E 'lokalisasi:'); say "$r"
         [[ $r == *'[OK'* ]] || say "KECOCOKAN RENDAH: kandidat kemungkinan salah. Pindahkan robot ke area yang jelas di peta lalu ulangi, atau set manual: robot lokalisasi terapkan X Y YAW" ;;
-      putar) source "$HOME/robot_env.sh"; python3 tools/lokalisasi_putar.py --terapkan ;;
+      putar) source "$HOME/robot_env.sh"; python3 tools/rotate_localize.py --terapkan ;;
       *) say "pakai: lokalisasi cek | di NAMA_TITIK | otomatis | terapkan --x X --y Y --yaw YAW | putar"; exit 2 ;;
     esac ;;
   *) say "perintah tidak dikenal: $cmd"; exit 2 ;;

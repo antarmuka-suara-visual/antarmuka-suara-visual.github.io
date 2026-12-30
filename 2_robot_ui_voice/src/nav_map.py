@@ -104,7 +104,7 @@ def render_image(yaml_path):
 
 
 def load_objects(path):
-    """Objek semantik ramping (hasil tools/buat_peta_semantik.py): [{c, o:[x,y], s:[w,h], a:derajat}]."""
+    """Objek semantik ramping (hasil tools/build_semantic_map.py): [{c, o:[x,y], s:[w,h], a:derajat}]."""
     try:
         d = json.loads(Path(path).read_text())
         return [o for o in d.get('objects', []) if isinstance(o.get('o'), list) and isinstance(o.get('s'), list)]

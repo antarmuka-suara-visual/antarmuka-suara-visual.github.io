@@ -20,7 +20,7 @@ os.environ.setdefault('TESTING', '1')
 os.environ.setdefault('TTS_DISABLED', '1')
 
 import presence as P  # noqa: E402
-from dosen_registry import DOSEN  # noqa: E402
+from lecturer_registry import DOSEN  # noqa: E402
 
 DOSEN_KEY, DOSEN_NAMA = DOSEN[0][0], DOSEN[0][1]
 

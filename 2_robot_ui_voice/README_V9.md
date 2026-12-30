@@ -13,13 +13,13 @@ bash run_v9.sh
 
 The new folder does not overwrite `robot_pemandu_ta` or the earlier v8 version.
 The UI opens in the local browser. Press `F11` for fullscreen, `Ctrl+C` in the terminal to stop.
-The launcher starts `Robot_Pemandu_v9.py` and attempts to start local Ollama if installed but not running. It does not download the LLM model.
-Direct Python: `python Robot_Pemandu_v9.py` (Ollama must already be running).
+The launcher starts `Guide_Robot_v9.py` and attempts to start local Ollama if installed but not running. It does not download the LLM model.
+Direct Python: `python Guide_Robot_v9.py` (Ollama must already be running).
 Alternative entry point: `python ui/touchscreen.py`.
 Run the v9 file from this package, not the original Python copy in `reference/`; the original copy is a standalone UI without backend integration.
 
 ## UI
-HTML/assets are taken from the provided `Robot_Pemandu_v9.py`. The v9 style additions that enlarge the destination and lecturer list menus are preserved verbatim.
+HTML/assets are taken from the provided `Guide_Robot_v9.py`. The v9 style additions that enlarge the destination and lecturer list menus are preserved verbatim.
 CSS, logo, images, layout, eye/mouth animations, and lecturer names are unchanged.
 Only event handlers wired to the Python backend and user-friendly conversation messages from earlier updates are retained.
 The original version is kept in `reference/Robot_Pemandu_v9_original.py` and the HTML reference.
@@ -64,7 +64,7 @@ python -m pip install -r requirements_v9.txt
 
 Optional Piper: `python -m pip install piper-tts`
 Optional desktop mode: `python -m pip install pywebview`
-Optional desktop command: `python Robot_Pemandu_v9.py --desktop --fullscreen` (requires system GUI support; standard browsers do not need `pywebview`).
+Optional desktop command: `python Guide_Robot_v9.py --desktop --fullscreen` (requires system GUI support; standard browsers do not need `pywebview`).
 
 ## Database, Rooms, and Motion — Important Limits
 The packaged database is an updated archive snapshot; local changes made after that archive are not automatically included. Do not overwrite the primary database with the packaged copy.

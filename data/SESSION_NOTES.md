@@ -1,6 +1,6 @@
 # Voice Test Session Notes (Rio), November 27, 2026 (45 utterances, 1 speaker)
 Noise measured at the microphone: quiet `48`, medium `56`, loud `67 dB(A)` (uncalibrated smartphone; one reading per level). Distances `0.5 / 1.0 / 1.5 m`. App in simulation mode, camera disabled, Brio mic gain `125%`.
-Tables regenerated with: `python3 tools/olah.py`
+Tables regenerated with: `python3 tools/analyze.py`
 
 ## Deviations from Protocol (Logged)
 1. Items 3 and 5 were re-recorded: the recorder failed to save audio on the first attempt (initial outcomes were also correct; logged in `excluded.csv`). Button missed due to tool lag; fixed before item 6.

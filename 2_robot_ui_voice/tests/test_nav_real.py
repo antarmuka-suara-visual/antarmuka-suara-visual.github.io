@@ -7,7 +7,7 @@ HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/'src'))
 from v8_backend import Backend,NavFailed
 from nav_controller import RosController,NavError,load_waypoints,map_bounds
-from dosen_registry import DOSEN
+from lecturer_registry import DOSEN
 TMP=Path(tempfile.mkdtemp())
 WP=TMP/'wp.json'
 WP.write_text(json.dumps({'waypoints':{'wp_lobi':{'x':1.0,'y':1.0,'yaw':0.0},'wp_komputer':{'x':2.0,'y':2.5,'yaw':1.57},

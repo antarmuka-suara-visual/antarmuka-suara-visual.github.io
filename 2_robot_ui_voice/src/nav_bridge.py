@@ -220,7 +220,7 @@ class Bridge(Node):
     # ---- pengaman lokalisasi ---------------------------------------------------------------------
     def on_initialpose(self, msg):
         if not self.loc_ok:
-            self.get_logger().info('Pose awal diberikan (RViz/lokalisasi.sh): navigasi diizinkan lagi.')
+            self.get_logger().info('Pose awal diberikan (RViz/localize.sh): navigasi diizinkan lagi.')
         self.loc_ok, self.loc_note = True, ''
 
     def on_amcl_pose(self, msg):
@@ -269,7 +269,7 @@ class Bridge(Node):
                     emit(ev='relocalized', x=round(fix.x, 3), y=round(fix.y, 3), yaw=round(fix.yaw, 3), note=fix.note)
                     return
                 time.sleep(2.0)
-            self.get_logger().warn(f'Lokalisasi ulang otomatis belum pasti ({fix.note}); jalankan lokalisasi.sh atau RViz.')
+            self.get_logger().warn(f'Lokalisasi ulang otomatis belum pasti ({fix.note}); jalankan localize.sh atau RViz.')
             emit(ev='localization_lost', reason='perlu lokalisasi manual: ' + fix.note)
         except Exception as exc:
             self.get_logger().warn(f'Lokalisasi ulang otomatis gagal: {exc}')

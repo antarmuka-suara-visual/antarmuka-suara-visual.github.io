@@ -2,11 +2,11 @@
 import os,shutil,sqlite3,sys,tempfile,time,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent/'src'))
-import dosen_registry
+import lecturer_registry
 import llm_robot
 import mic
 from v8_backend import Backend,UNCLEAR_TEXTS,UNCLEAR_AGAIN_TEXT
-from dosen_registry import DOSEN
+from lecturer_registry import DOSEN
 
 BASE=Path(__file__).resolve().parent.parent
 
@@ -59,21 +59,21 @@ class VoiceFlowTests(unittest.TestCase):
         self.assertEqual(self.b.voice_streak,0);self.assertEqual(self.b.unclear_streak,0)
 
     def test_ui_patch_returns_home_only_after_robot_stops_speaking(self):
-        src=(BASE/'Robot_Pemandu_v9.py').read_text(encoding='utf-8')
+        src=(BASE/'Guide_Robot_v9.py').read_text(encoding='utf-8')
         self.assertIn("if(st.streak>=2){if(performance.now()-t0>1500&&st.ready){if(alive)t('home');return}",src)
 
 
 class RegistryAndDialogTests(unittest.TestCase):
     def test_pak_al_removed_everywhere(self):
         self.assertEqual(len(DOSEN),9);self.assertNotIn('Pak Al',[r[2] for r in DOSEN])
-        html=(BASE/'ui'/'robot-sapaan-animasi-v3_6.html').read_text(encoding='utf-8')
-        self.assertNotIn('Farouq',html);self.assertNotIn('Farouq',(BASE/'Robot_Pemandu_v9.py').read_text(encoding='utf-8'))
+        html=(BASE/'ui'/'robot-greeting-animation-v3_6.html').read_text(encoding='utf-8')
+        self.assertNotIn('Farouq',html);self.assertNotIn('Farouq',(BASE/'Guide_Robot_v9.py').read_text(encoding='utf-8'))
         tmp=Path(tempfile.mkdtemp())/'robot.db';shutil.copy(BASE/'database'/'robot.db',tmp)
-        for _ in range(2):dosen_registry.ensure_registry(tmp)          # idempoten
+        for _ in range(2):lecturer_registry.ensure_registry(tmp)          # idempoten
         names=[r[0] for r in sqlite3.connect(tmp).execute('select nama_dosen from dosen where aktif=1')]
         self.assertEqual(len(names),9);self.assertFalse(any('Farouq' in n for n in names))
-        self.assertEqual(dosen_registry.lecturer_matches('antar saya ke pak al',tmp),[])
-        self.assertTrue(dosen_registry.lecturer_matches('antar saya ke pak sus',tmp))
+        self.assertEqual(lecturer_registry.lecturer_matches('antar saya ke pak al',tmp),[])
+        self.assertTrue(lecturer_registry.lecturer_matches('antar saya ke pak sus',tmp))
 
     def test_mumbling_asks_to_repeat_instead_of_guessing(self):
         for t in ('mmm ee itu anu','eh','apa'):
@@ -141,12 +141,12 @@ class ConversationMemoryTests(unittest.TestCase):
 
 class NameCorrectionTests(unittest.TestCase):
     def test_misheard_names_are_fixed(self):
-        k=dosen_registry.koreksi_nama
+        k=lecturer_registry.koreksi_nama
         for a,b in [('Pak Yanya ada dirangan mana?','Pak Yani ada dirangan mana?'),('antar saya Klobi.','antar saya Lobi.'),('Dan kembali ke Pak Yami.','Dan kembali ke Pak Yani.'),
                     ('Pak Ubay dimana','Pak Ubai dimana'),('Bu Fandah','Bu Fanda'),('antar ke lobby','antar ke Lobi'),('Pasus ada di mana?','Pak Sus ada di mana?'),('Buorin di mana','Bu Orin di mana'),('Pak Ubaidla ada','Pak Ubai ada')]:
             self.assertEqual(k(a),b)
     def test_valid_and_ordinary_words_untouched(self):
-        k=dosen_registry.koreksi_nama
+        k=lecturer_registry.koreksi_nama
         for t in ['Pak Pangestu Widodo','Pak Susijanto','Pak Yani','Bu Orin','bisa antar saya','Kamu bisa apa','Pak ke ruang','Pak, tolong','Pak Anter, saya Wasal Lopra.','Bapak Isa','pagi','pasti','busa','kapan']:
             self.assertEqual(k(t),t)
     def test_backend_hook_present_and_failsafe(self):
@@ -212,7 +212,7 @@ class MisheardAntarTests(unittest.TestCase):
         self.assertEqual(llm_robot.proses_dialog_lokal('Ruangan Pak Sus ada di mana?')['intent'],'ask_location')
         r=llm_robot.proses_dialog_lokal('Antara saya ke sana, Pak Sus.');self.assertEqual(r['intent'],'navigate');self.assertEqual(r['destination']['waypoint'],'wp_komputer')
         self.assertEqual(llm_robot.proses_dialog_lokal('Antara saya ke lobi.')['destination']['waypoint'],'wp_lobi')
-        r=llm_robot.proses_dialog_lokal(dosen_registry.koreksi_nama('Antarsadeko, Pak Sun.'));self.assertEqual(r['intent'],'navigate')
+        r=llm_robot.proses_dialog_lokal(lecturer_registry.koreksi_nama('Antarsadeko, Pak Sun.'));self.assertEqual(r['intent'],'navigate')
         self.assertEqual(llm_robot.proses_dialog_lokal('antar pak sus')['intent'],'navigate')
     def test_negations_and_questions_still_not_navigate(self):
         for t in ['jangan antar saya','tidak usah antar pak sus','bisakah kamu antar saya ke pak sus','pak sus ada di mana']:

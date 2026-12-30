@@ -182,7 +182,7 @@ case "${1:-}" in
     rm -f "$STATE/watch.pid"
     for p in $(ff_pids); do kill "$p" 2>/dev/null || true; done
     if [[ -f $STATE/app.pid ]]; then  # hanya aplikasi yang dinyalakan oleh skrip ini
-      for p in $(pgrep -f "Robot_Pemandu_v9.py --no-browser --port $PORT" || true); do kill -INT "$p" 2>/dev/null || true; done
+      for p in $(pgrep -f "Guide_Robot_v9.py --no-browser --port $PORT" || true); do kill -INT "$p" 2>/dev/null || true; done
       rm -f "$STATE/app.pid"
     fi
     unlock_gnome

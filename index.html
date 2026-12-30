@@ -36,8 +36,8 @@
 <div id="approach" class="band"><div class="inner">
   <div class="title"><h2>Technical Approach</h2></div>
   <div class="figure"><a href="static/images/pipeline.png"><img src="static/images/pipeline.png" alt="System overview from microphone, touchscreen, and Brio camera to Nav2 navigation and spoken response"></a><div class="caption">System overview: voice commands (Whisper, rules + qwen2.5:1.5b) and touchscreen selections resolve to a registered destination sent to Nav2 navigation, while Supertonic delivers spoken replies. In parallel, the Brio camera feeds YOLO11n and face embeddings to lock onto the user and pause navigation when the user falls behind.</div></div>
-  <div class="figure"><a href="static/images/kamera.jpg"><img src="static/images/kamera.jpg" alt="Real-robot Brio camera snapshots showing user tracking and multiple visitors"></a><div class="caption">Brio camera snapshots from a real robot run (eyes blurred). Green bounding boxes labeled &ldquo;FACING&rdquo; indicate people facing the camera.</div></div>
-  <div class="figure"><a href="static/images/perilaku.png"><img src="static/images/perilaku.png" alt="Timeline of robot waiting behavior during a real robot run"></a><div class="caption">Waiting behavior during one real-robot trip: the robot stopped 2.0 s after losing the user, gave a reminder at 15.4 s, and gave up at 45.4 s. The plot shows robot state (guiding, waiting, idle), detected person count, camera and LiDAR distances, robot speed, and key interaction events including polite obstacle alerts (&ldquo;excuse me&rdquo; / &ldquo;thank you&rdquo;).</div></div>
+  <div class="figure"><a href="static/images/camera.jpg"><img src="static/images/camera.jpg" alt="Real-robot Brio camera snapshots showing user tracking and multiple visitors"></a><div class="caption">Brio camera snapshots from a real robot run (eyes blurred). Green bounding boxes labeled &ldquo;FACING&rdquo; indicate people facing the camera.</div></div>
+  <div class="figure"><a href="static/images/behavior.png"><img src="static/images/behavior.png" alt="Timeline of robot waiting behavior during a real robot run"></a><div class="caption">Waiting behavior during one real-robot trip: the robot stopped 2.0 s after losing the user, gave a reminder at 15.4 s, and gave up at 45.4 s. The plot shows robot state (guiding, waiting, idle), detected person count, camera and LiDAR distances, robot speed, and key interaction events including polite obstacle alerts (&ldquo;excuse me&rdquo; / &ldquo;thank you&rdquo;).</div></div>
 </div></div>
 
 <div id="results" class="band grey"><div class="inner">
@@ -54,11 +54,11 @@
   <p class="results-note">Single speaker, distances from 0.5 to 1.5 m, application running in simulation mode with the camera disabled. No unintended movements occurred. Noise levels were measured with an uncalibrated smartphone, and the sample size is small, so differences between conditions cannot yet be claimed as statistically significant.</p>
   <p class="results-note">Camera greetings behaved as expected in 15 of 18 trials (one person). At 1.5 m, the robot did not trigger a greeting because the user stood right at the edge of the distance threshold.</p>
   <div class="result-grid">
-    <div class="figure"><a href="static/images/derau.png"><img src="static/images/derau.png" alt="Correct commands and WER by noise level"></a><div class="caption">Correct commands and WER by noise level</div></div>
-    <div class="figure"><a href="static/images/jarak.png"><img src="static/images/jarak.png" alt="Correct commands and WER by user distance"></a><div class="caption">Correct commands and WER by user distance</div></div>
-    <div class="figure"><a href="static/images/matriks.png"><img src="static/images/matriks.png" alt="Correct commands heatmap by noise and distance"></a><div class="caption">Correct commands: noise &times; distance</div></div>
-    <div class="figure"><a href="static/images/respons.png"><img src="static/images/respons.png" alt="Time to first spoken response by noise level"></a><div class="caption">Time to first spoken response</div></div>
-    <div class="figure"><a href="static/images/sapaan.png"><img src="static/images/sapaan.png" alt="Camera greeting trials by distance"></a><div class="caption">Camera greeting trials</div></div>
+    <div class="figure"><a href="static/images/noise.png"><img src="static/images/noise.png" alt="Correct commands and WER by noise level"></a><div class="caption">Correct commands and WER by noise level</div></div>
+    <div class="figure"><a href="static/images/distance.png"><img src="static/images/distance.png" alt="Correct commands and WER by user distance"></a><div class="caption">Correct commands and WER by user distance</div></div>
+    <div class="figure"><a href="static/images/matrix.png"><img src="static/images/matrix.png" alt="Correct commands heatmap by noise and distance"></a><div class="caption">Correct commands: noise &times; distance</div></div>
+    <div class="figure"><a href="static/images/response.png"><img src="static/images/response.png" alt="Time to first spoken response by noise level"></a><div class="caption">Time to first spoken response</div></div>
+    <div class="figure"><a href="static/images/greeting.png"><img src="static/images/greeting.png" alt="Camera greeting trials by distance"></a><div class="caption">Camera greeting trials</div></div>
   </div>
 </div></div>
 

@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT/'src'))
-from dosen_registry import DOSEN, ensure_registry
+from lecturer_registry import DOSEN, ensure_registry
 ensure_registry(ROOT/'database/robot.db')
 import llm_robot as llm
 

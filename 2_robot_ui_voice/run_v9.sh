@@ -25,4 +25,4 @@ if command -v ollama >/dev/null 2>&1; then
     fi
   fi
 fi
-exec python Robot_Pemandu_v9.py "$@"
+exec python Guide_Robot_v9.py "$@"

@@ -33,7 +33,7 @@ env = dict(os.environ, TESTING="1", TTS_DISABLED="1", LLM_WARMUP="0", SPEECH_PRE
            PRESENCE_IDLE_UNUSED_S="3", PRESENCE_IDLE_NOTOUCH_S="6", PRESENCE_HOLD="1", PRESENCE_HOLD_AFTER_S="1",
            PRESENCE_HOLD_GRACE_S="0.5", PRESENCE_HOLD_MAX_S="60", PRESENCE_RESUME_STABLE_S="0.5", NAV_RETRY_DELAY="0.1",
            NAV_CLEAR_SETTLE="0.1", NAV_DEPART_PAUSE="0.05")
-app = subprocess.Popen([sys.executable, "Robot_Pemandu_v9.py", "--no-browser", "--host", "127.0.0.1", "--port", "18765"],
+app = subprocess.Popen([sys.executable, "Guide_Robot_v9.py", "--no-browser", "--host", "127.0.0.1", "--port", "18765"],
                        cwd=BACKEND, env=env, stdout=open(log_path, "w"), stderr=subprocess.STDOUT)
 cur = {"st": None, "lock": 0}
 stop = threading.Event()

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Markdown sederhana -> Word. Pakai: PYTHONPATH=~/pylibs_docx python3 alat/md2docx.py berkas.md"""
+"""Markdown sederhana -> Word. Pakai: PYTHONPATH=~/pylibs_docx python3 tools/md2docx.py berkas.md"""
 import os, re, sys
 from docx import Document
 from docx.shared import Cm, Pt

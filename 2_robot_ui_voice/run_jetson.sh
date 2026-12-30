@@ -17,4 +17,4 @@ if ! curl -fsS --max-time 2 http://127.0.0.1:11434/api/tags >/dev/null 2>&1; the
     sleep 1
   done
 fi
-exec python Robot_Pemandu_v9.py --host 127.0.0.1 "$@"
+exec python Guide_Robot_v9.py --host 127.0.0.1 "$@"

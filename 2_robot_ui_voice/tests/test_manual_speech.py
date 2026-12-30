@@ -1,9 +1,9 @@
 import sys,time,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent/'src'))
-from identitas import NAMA
+from identity import NAMA
 from v8_backend import Backend
-from dosen_registry import DOSEN
+from lecturer_registry import DOSEN
 
 class ManualSpeechTests(unittest.TestCase):
     def setUp(self):

@@ -1,7 +1,7 @@
 import sys,time,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent/'src'))
-from dosen_registry import DOSEN,ensure_registry
+from lecturer_registry import DOSEN,ensure_registry
 from v8_backend import Backend
 import llm_robot as llm
 

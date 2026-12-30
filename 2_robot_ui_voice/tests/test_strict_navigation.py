@@ -2,7 +2,7 @@ import unittest,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent/'src'))
 import llm_robot as l
-from dosen_registry import DOSEN,ensure_registry
+from lecturer_registry import DOSEN,ensure_registry
 ensure_registry(Path(__file__).resolve().parent.parent/'database/robot.db')
 
 class StrictNavigationTests(unittest.TestCase):

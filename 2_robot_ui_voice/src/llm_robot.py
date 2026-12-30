@@ -4,8 +4,8 @@ import random
 import re
 import threading
 import time
-from identitas import NAMA
-from dosen_registry import DOSEN, lecturer_matches, normalize, contains
+from identity import NAMA
+from lecturer_registry import DOSEN, lecturer_matches, normalize, contains
 import json
 import sqlite3
 from contextlib import closing
@@ -14,7 +14,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from cari_tujuan import cari_tujuan
+from find_destination import cari_tujuan
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DB_PATH = BASE_DIR / "database" / "robot.db"

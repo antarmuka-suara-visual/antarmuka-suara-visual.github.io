@@ -37,12 +37,12 @@ Person ahead ≤1.3 m while robot moves slowly for 1 s, or ≤0.9 m: speaks `"ex
 
 ## 7. Voice Pipeline
 - `src/mic.py`: microphone capture, noise suppression, speech onset/offset detection.
-- `suara/service_jetson.py` (folder 4): Whisper STT (`large-v3-turbo`, GPU) and Supertonic TTS.
+- `voice/service_jetson.py` (folder 4): Whisper STT (`large-v3-turbo`, GPU) and Supertonic TTS.
 - `src/llm_robot.py`: `qwen2.5:1.5b` (Ollama) for intent understanding. Navigation commands execute only when both the command verb and destination pass deterministic rule checks — never solely from an LLM guess.
 
 ## 8. Interface
-`Robot_Pemandu_v9.py` (UI server and backend), `ui/` directory, and `src/v8_backend.py` (screen flow, speech, trip state).
+`Guide_Robot_v9.py` (UI server and backend), `ui/` directory, and `src/v8_backend.py` (screen flow, speech, trip state).
 
 ## Notes
-- YOLO overlays on behavior test videos were rendered on a laptop using the same code (`data/tools/perilaku/rekam_video.py`); robot states come directly from the robot.
+- YOLO overlays on behavior test videos were rendered on a laptop using the same code (`data/tools/behavior/record_video.py`); robot states come directly from the robot.
 - This document summarizes the codebase as of November 28, 2026. Check the source code for exact implementation details.

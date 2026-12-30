@@ -9,7 +9,7 @@ JIP=${ROBOT_IP:-$(bash "$HOME/robot_pemandu_ctl.sh" ip)}
 R="ros@$JIP"; SO=(-o BatchMode=yes -o ConnectTimeout=8)
 RS() { ssh "${SO[@]}" "$R" "$@"; }
 say() { printf '%s\n' "$*"; }
-FILES=(src/v8_backend.py Robot_Pemandu_v9.py tools/cek_kesehatan.py robot_remote.sh config.jetson.env)
+FILES=(src/v8_backend.py Guide_Robot_v9.py tools/health_check.py robot_remote.sh config.jetson.env)
 say "robot: $JIP"
 
 # 1. keamanan: berkas di robot harus sama dengan yang saya tarik (baseline) atau hasil pemasangan sebelumnya
@@ -34,18 +34,18 @@ if [[ $l != "$r" ]]; then scp -q "${SO[@]}" ~/.robot_presence_secret "$R:.robot_
 # 3. cadangan satu kali, lalu salin
 RS "cd ~/robot_pemandu_v10 && for f in ${FILES[*]}; do [ -f \$f.bak_sebelum_kamera ] || cp -p \$f \$f.bak_sebelum_kamera; done"
 rsync -az "$DEV/src/presence.py" "$DEV/src/v8_backend.py" "$R:robot_pemandu_v10/src/"
-rsync -az "$DEV/Robot_Pemandu_v9.py" "$DEV/robot_remote.sh" "$DEV/config.jetson.env" "$R:robot_pemandu_v10/"
+rsync -az "$DEV/Guide_Robot_v9.py" "$DEV/robot_remote.sh" "$DEV/config.jetson.env" "$R:robot_pemandu_v10/"
 rsync -az "$DEV/ui/presence.js" "$R:robot_pemandu_v10/ui/"
-rsync -az "$DEV/tools/cek_kesehatan.py" "$R:robot_pemandu_v10/tools/"
+rsync -az "$DEV/tools/health_check.py" "$R:robot_pemandu_v10/tools/"
 rsync -az "$DEV/tests/test_presence.py" "$R:robot_pemandu_v10/tests/"
-RS 'mkdir -p ~/robot_pemandu_v10/kamera ~/.config/systemd/user'
-rsync -az "$HERE/camera_stream.py" "$R:robot_pemandu_v10/kamera/"
-rsync -az "$HERE/deploy/robot-kamera.service" "$R:.config/systemd/user/"
-RS 'export XDG_RUNTIME_DIR=/run/user/$(id -u); systemctl --user daemon-reload; cd ~/robot_pemandu_v10 && python3 -m py_compile src/presence.py src/v8_backend.py Robot_Pemandu_v9.py tools/cek_kesehatan.py kamera/camera_stream.py && bash -n robot_remote.sh && echo "sintaks di robot OK"'
+RS 'mkdir -p ~/robot_pemandu_v10/camera ~/.config/systemd/user'
+rsync -az "$HERE/camera_stream.py" "$R:robot_pemandu_v10/camera/"
+rsync -az "$HERE/deploy/robot-camera.service" "$R:.config/systemd/user/"
+RS 'export XDG_RUNTIME_DIR=/run/user/$(id -u); systemctl --user daemon-reload; cd ~/robot_pemandu_v10 && python3 -m py_compile src/presence.py src/v8_backend.py Guide_Robot_v9.py tools/health_check.py camera/camera_stream.py && bash -n robot_remote.sh && echo "sintaks di robot OK"'
 RS "cd ~/robot_pemandu_v10 && sha256sum ${FILES[*]}" > "$LAST"
 
 # 4. laptop: unit layanan kamera
 mkdir -p ~/.config/systemd/user
-cp "$HERE/deploy/kamera-pemandu.service" ~/.config/systemd/user/
+cp "$HERE/deploy/guide-camera.service" ~/.config/systemd/user/
 systemctl --user daemon-reload
 say "SELESAI. Aplikasi robot BELUM dimulai ulang (perlu: robot ulang) dan kamera BELUM dibuka (perlu: robot kamera nyala)."

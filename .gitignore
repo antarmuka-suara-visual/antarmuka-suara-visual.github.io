@@ -5,4 +5,4 @@ __pycache__/
 *.env
 *secret*
 !**/secret.py
-dosen_foto.js
+lecturer_photos.js

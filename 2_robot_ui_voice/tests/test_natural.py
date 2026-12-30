@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT/"src"))
 import llm_robot as llm
 from v8_backend import Backend
-from dosen_registry import DOSEN
+from lecturer_registry import DOSEN
 
 class Natural(unittest.TestCase):
     def setUp(self):
